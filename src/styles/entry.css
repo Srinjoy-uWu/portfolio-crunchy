@@ -1,0 +1,919 @@
+.entry-stage {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-4);
+  background:
+    radial-gradient(ellipse at 72% 28%, var(--page-ambient-vignette), transparent 58%),
+    var(--surface-canvas);
+  transition: background-color var(--dur-wipe) var(--ease-enter);
+}
+
+/* Subtle top utility row above the postcard on mobile, floating cleanly on desktop */
+.entry-topbar {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.entry-route-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+.entry-route-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(182, 92, 61, 0.16);
+}
+
+/* Outer Archival Ticket / Postcard Shell */
+.postcard-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.88fr) 22px minmax(0, 1.38fr);
+  border-radius: 10px;
+  overflow: visible;
+  box-shadow: var(--shadow-ticket);
+  will-change: transform, opacity;
+}
+
+/* Left Panel — Deep Forest Green Editorial Ticket Stub */
+.ticket-stub {
+  position: relative;
+  background-color: var(--surface-panel);
+  color: var(--ink-on-dark);
+  padding: var(--space-6);
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 540px;
+  overflow: hidden;
+  transition: background-color var(--dur-wipe) var(--ease-enter);
+  will-change: transform;
+}
+
+.ticket-stub-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--rule-gold);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.ticket-stub-frame::before,
+.ticket-stub-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.72;
+}
+
+.ticket-stub-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 4px;
+}
+
+.ticket-stub-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 4px;
+}
+
+.stub-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(213, 183, 120, 0.25);
+}
+
+.stub-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+}
+
+.stub-body {
+  position: relative;
+  z-index: 2;
+  margin: var(--space-6) 0;
+}
+
+.stub-title-mask {
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.stub-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 5.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+  will-change: transform, clip-path;
+}
+
+.stub-tagline {
+  margin: var(--space-4) 0 0;
+  max-width: 34ch;
+  font-size: 1.06rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ink-on-dark-muted);
+}
+
+.stub-subline {
+  margin: var(--space-2) 0 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: rgba(213, 183, 120, 0.82);
+  letter-spacing: 0.015em;
+}
+
+.stub-actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.stub-actions .btn {
+  flex: 1 1 152px;
+}
+
+.stub-footer {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(213, 183, 120, 0.28);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.stub-code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+.stub-meta {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(246, 241, 231, 0.62);
+  text-transform: uppercase;
+}
+
+.stub-emblem {
+  color: var(--gold);
+  opacity: 0.82;
+  flex-shrink: 0;
+}
+
+/* Perforated Vertical Tear Seam */
+.perforation-seam {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    90deg,
+    var(--surface-panel) 0%,
+    var(--surface-panel) 50%,
+    var(--surface-postcard) 50%,
+    var(--surface-postcard) 100%
+  );
+  z-index: 4;
+  transition: background var(--dur-wipe) var(--ease-enter);
+}
+
+.perf-notch {
+  width: 22px;
+  height: 11px;
+  background: var(--surface-canvas);
+  transition: background-color var(--dur-wipe) var(--ease-enter);
+}
+
+.perf-notch-top {
+  border-radius: 0 0 11px 11px;
+}
+
+.perf-notch-bottom {
+  border-radius: 11px 11px 0 0;
+}
+
+.perf-dots {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: var(--space-2) 0;
+}
+
+.perf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--surface-canvas);
+  box-shadow: inset 0 1px 2px rgba(23, 43, 40, 0.18);
+  transition: background-color var(--dur-wipe) var(--ease-enter);
+}
+
+/* Right Panel — Illustrated Postcard Face */
+.postcard-face {
+  position: relative;
+  background-color: var(--surface-postcard);
+  border-radius: 0 10px 10px 0;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: background-color var(--dur-wipe) var(--ease-enter);
+  will-change: transform;
+}
+
+.postcard-face-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--rule-gold);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.postcard-face-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.postcard-coordinates {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+/* Postcard Illustration Window — matches native 1408x768 art ratio so polygon cutouts stay pixel-locked */
+.postcard-window {
+  position: relative;
+  z-index: 2;
+  min-height: 220px;
+  aspect-ratio: 1408 / 768;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--rule-paper);
+  background: var(--cream);
+  clip-path: inset(0 0 0 0 round 6px);
+  will-change: clip-path;
+}
+
+.postcard-art {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center;
+  filter: var(--scene-filter);
+  transition: filter var(--dur-wipe) var(--ease-enter);
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+}
+
+.postcard-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--scene-overlay);
+  transition: background-color var(--dur-wipe) var(--ease-enter);
+}
+
+/* Ambient Sunlit / Lantern Light Drift */
+.postcard-light-drift {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 28% 24%,
+    var(--scene-glow),
+    transparent 52%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  animation: lightDrift 14s ease-in-out infinite alternate;
+  transition: background var(--dur-wipe) var(--ease-enter);
+}
+
+@keyframes lightDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(8%, 6%, 0) scale(1.08);
+  }
+}
+
+/* Subtle interactive corner label inside the window */
+.postcard-window-badge {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgba(23, 43, 40, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(213, 183, 120, 0.35);
+}
+
+/* Postcard Caption Row */
+.postcard-caption-row {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-right: 92px; /* room for railway stamp */
+}
+
+.postcard-caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+}
+
+/* Circular Vintage Railway Stamp */
+.railway-stamp {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  z-index: 5;
+  color: var(--terracotta);
+  opacity: 0.88;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  will-change: transform, opacity;
+}
+
+html[data-time='night'] .railway-stamp {
+  color: var(--gold);
+  mix-blend-mode: normal;
+  opacity: 0.85;
+}
+
+/* Interactive Street Hotspot Layer (sits inside moving postcard art wrapper) */
+.postcard-pan-layer {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  will-change: transform;
+}
+
+.postcard-pan-layer .postcard-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition:
+    filter 420ms var(--ease-enter),
+    opacity 360ms var(--ease-enter);
+}
+
+.postcard-pan-layer.has-active .postcard-art-base {
+  filter: var(--scene-filter) brightness(0.76) saturate(0.78);
+}
+
+/* True Separate Transparent 2.5D Sprite Layers */
+.sprite-entity {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: center bottom;
+  transition:
+    transform 420ms var(--ease-tactile),
+    filter 360ms var(--ease-enter),
+    opacity 360ms var(--ease-enter);
+  will-change: transform, filter;
+}
+
+.sprite-entity-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  filter: var(--scene-filter) drop-shadow(0 8px 12px rgba(23, 43, 40, 0.28));
+  transition: filter 360ms var(--ease-enter);
+}
+
+/* Dim non-hovered sprites softly when one landmark is focused */
+.postcard-pan-layer.has-active .sprite-entity:not(.is-active) .sprite-entity-img {
+  filter: var(--scene-filter) brightness(0.72) saturate(0.72) drop-shadow(0 6px 10px rgba(23, 43, 40, 0.22));
+}
+
+/* Crisp Silhouette Lift + Cream/Gold Ink Rim following true PNG alpha! */
+.sprite-entity.is-active {
+  transform: translate3d(0, -10px, 0) scale(1.045);
+  z-index: 12 !important;
+}
+
+.sprite-entity.is-active .sprite-entity-img {
+  filter:
+    var(--scene-filter)
+    brightness(1.08)
+    saturate(1.1)
+    drop-shadow(0 0 1.5px #FAF6EE)
+    drop-shadow(0 0 1.5px #FAF6EE)
+    drop-shadow(0 16px 24px rgba(23, 43, 40, 0.45));
+}
+
+.hotspot-pin {
+  position: absolute;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.hotspot-pin:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.hotspot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--paper);
+  background: rgba(23, 43, 40, 0.34);
+  animation: hotspotPulse 2.8s var(--ease-enter) infinite;
+  transition:
+    transform 320ms var(--ease-tactile),
+    background-color 280ms var(--ease-enter),
+    border-color 280ms var(--ease-enter);
+}
+
+.hotspot-core {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--deep-green);
+  box-shadow: 0 2px 8px rgba(23, 43, 40, 0.45);
+  transition:
+    transform 320ms var(--ease-tactile),
+    background-color 280ms var(--ease-enter);
+}
+
+.hotspot-pin:hover .hotspot-ring,
+.hotspot-pin.is-active .hotspot-ring {
+  transform: scale(1.28);
+  border-color: var(--gold);
+  background: rgba(182, 92, 61, 0.38);
+  animation-play-state: paused;
+}
+
+.hotspot-pin:hover .hotspot-core,
+.hotspot-pin.is-active .hotspot-core {
+  transform: scale(1.22);
+  background: var(--paper);
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.58);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.58);
+    opacity: 0;
+  }
+}
+
+/* Floating Editorial Hotspot Card inside Postcard Window */
+.hotspot-card {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 7;
+  max-width: 310px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(23, 43, 40, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(213, 183, 120, 0.45);
+  color: var(--paper);
+  box-shadow: 0 14px 32px -12px rgba(23, 43, 40, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.97);
+  transition:
+    opacity 280ms var(--ease-enter),
+    transform 340ms var(--ease-tactile);
+}
+
+.hotspot-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hotspot-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.hotspot-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hotspot-card-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--paper);
+}
+
+.hotspot-card-detail {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(246, 241, 231, 0.82);
+}
+
+/* Time-of-Day Toggle Styling with Sliding Thumb */
+.time-toggle {
+  position: relative;
+  color: var(--ink-primary);
+}
+
+.time-toggle-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--deep-green);
+  z-index: 0;
+  pointer-events: none;
+  transition:
+    transform 360ms var(--ease-tactile),
+    width 320ms var(--ease-enter),
+    background-color var(--dur-panel) var(--ease-enter);
+}
+
+html[data-time='night'] .time-toggle-thumb {
+  background: var(--accent);
+}
+
+.time-toggle-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--accent);
+}
+
+.time-toggle-btn {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--dur-switch) var(--ease-enter),
+    transform 160ms var(--ease-tactile);
+}
+
+.time-toggle-btn:hover {
+  color: var(--ink-primary);
+}
+
+.time-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.time-toggle-btn.is-active {
+  color: var(--paper);
+}
+
+/* Bottom subtle note */
+.entry-footnote {
+  width: 100%;
+  max-width: 1200px;
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* Mode Stub View (after postcard wipe transition) */
+.mode-stub {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-5);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.mode-stub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--rule-paper);
+}
+
+.mode-stub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mode-stub-card {
+  margin-top: var(--space-7);
+  padding: var(--space-7);
+  border-radius: 10px;
+  background: var(--surface-postcard);
+  border: 1px solid var(--rule-paper);
+  box-shadow: var(--shadow-ticket);
+}
+
+.mode-stub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: var(--stone-100);
+  color: var(--stone-800);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-time='night'] .mode-stub-badge {
+  background: rgba(213, 183, 120, 0.14);
+  color: var(--gold);
+}
+
+.mode-stub-title {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.mode-stub-copy {
+  margin: var(--space-4) 0 0;
+  max-width: 60ch;
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+}
+
+.mode-stub-preview {
+  margin-top: var(--space-6);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--rule-paper);
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+
+.mode-stub-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--scene-filter);
+  transition: filter var(--dur-wipe) var(--ease-enter);
+}
+
+@media (max-width: 960px) {
+  .postcard-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 22px auto;
+    max-width: 620px;
+  }
+
+  .ticket-stub {
+    border-radius: 10px 10px 0 0;
+    min-height: auto;
+    padding: var(--space-5);
+  }
+
+  .stub-body {
+    margin: var(--space-5) 0;
+  }
+
+  .perforation-seam {
+    flex-direction: row;
+    height: 22px;
+    width: 100%;
+    background: linear-gradient(
+      180deg,
+      var(--surface-panel) 0%,
+      var(--surface-panel) 50%,
+      var(--surface-postcard) 50%,
+      var(--surface-postcard) 100%
+    );
+  }
+
+  .perf-notch {
+    width: 11px;
+    height: 22px;
+  }
+
+  .perf-notch-top {
+    border-radius: 0 11px 11px 0;
+  }
+
+  .perf-notch-bottom {
+    border-radius: 11px 0 0 11px;
+  }
+
+  .perf-dots {
+    flex-direction: row;
+    padding: 0 var(--space-2);
+  }
+
+  .postcard-face {
+    border-radius: 0 0 10px 10px;
+    padding: var(--space-5);
+  }
+
+  .postcard-window {
+    min-height: 210px;
+  }
+
+  .postcard-caption-row {
+    padding-right: 0;
+    padding-bottom: var(--space-2);
+  }
+
+  .railway-stamp {
+    width: 86px;
+    height: 86px;
+    right: 18px;
+    bottom: 18px;
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 480px) {
+  .entry-stage {
+    padding: var(--space-4) var(--space-3);
+    justify-content: flex-start;
+  }
+
+  .entry-topbar {
+    flex-wrap: wrap;
+    margin-bottom: var(--space-3);
+  }
+
+  .stub-actions {
+    flex-direction: column;
+  }
+
+  .stub-actions .btn {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .postcard-face-head {
+    flex-wrap: wrap;
+  }
+
+  .railway-stamp {
+    display: none; /* keeps narrow 320–480px postcard clean and uncluttered */
+  }
+
+  .mode-stub {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .mode-stub-card {
+    padding: var(--space-5);
+  }
+}

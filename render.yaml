@@ -1,0 +1,44 @@
+# Render Blueprint — Static Frontend + FastAPI Backend + Postgres DB
+# Deploy directly from Render Dashboard -> "New Blueprint Instance".
+
+services:
+  - type: web
+    name: srinjoy-portfolio-web
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  - type: web
+    name: srinjoy-portfolio-api
+    runtime: python
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: srinjoy-portfolio-db
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFY_EMAIL
+        value: srinjoydas396@gmail.com
+
+databases:
+  - name: srinjoy-portfolio-db
+    databaseName: portfolio
+    plan: free
