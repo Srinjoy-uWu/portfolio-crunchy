@@ -22,6 +22,7 @@ services:
   - type: web
     name: srinjoy-portfolio-api
     runtime: python
+    plan: free
     rootDir: server
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
