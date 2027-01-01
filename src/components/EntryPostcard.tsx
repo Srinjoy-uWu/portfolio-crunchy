@@ -3,7 +3,13 @@ import gsap from 'gsap';
 import { ArrowUpRight, Compass, FileText, MapPin } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
-import { mainStreetHotspots } from '../content/districts';
+import {
+  allCityLandmarks,
+  LAMP_POINTS,
+  streetFillers,
+  WORLD_H,
+  WORLD_W,
+} from '../content/districts';
 import type { DistrictId, StreetHotspot } from '../content/districts';
 import { profile } from '../content/profile';
 import type { AppMode, TimeOfDay } from '../content/profile';
@@ -450,7 +456,7 @@ export function EntryPostcard({
               <img
                 className="postcard-art postcard-art-base"
                 src="/assets/worlds/street-base.jpg"
-                alt="Hand-crafted 2.5D sunlit brick street intersection with diagonal tram tracks."
+                alt="Hand-crafted 2.5D illustrated campus and street intersection."
                 width="1408"
                 height="768"
                 fetchPriority="high"
@@ -458,63 +464,94 @@ export function EntryPostcard({
 
               <div className="sunbeam-wash" aria-hidden="true" />
 
-              <div
-                className="sprite-entity is-toned-building"
-                style={{ left: '37%', bottom: '68%', width: '16%', zIndex: 1, pointerEvents: 'none', opacity: 0.94 }}
-                aria-hidden="true"
-              >
-                <img
-                  className="sprite-entity-img"
-                  src="/assets/worlds/library.png"
-                  alt=""
-                  width={860}
-                  height={844}
-                  draggable={false}
-                />
-              </div>
+              {streetFillers.map((filler) => {
+                const isBrightSprite =
+                  filler.id.startsWith('campus-') ||
+                  filler.id === 'heritage-station' ||
+                  filler.id.startsWith('row-house-');
+                return (
+                  <div
+                    key={filler.id}
+                    className={`sprite-entity postcard-mini-filler ${isBrightSprite ? 'is-toned-building' : ''}`}
+                    style={{
+                      left: `${(filler.worldX / WORLD_W) * 100}%`,
+                      top: `${(filler.worldY / WORLD_H) * 100}%`,
+                      width: `${(filler.worldWidth / WORLD_W) * 100}%`,
+                      zIndex: filler.worldZ,
+                    }}
+                    aria-hidden="true"
+                  >
+                    {filler.lantern && (
+                      <span
+                        className="window-glow-pool postcard-mini-glow"
+                        style={{ left: '50%', top: '54%' }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <img
+                      className="sprite-entity-img world-filler-img"
+                      src={filler.spriteSrc}
+                      alt=""
+                      width={filler.width}
+                      height={filler.height}
+                      draggable={false}
+                      style={filler.flip ? { transform: 'scaleX(-1)' } : undefined}
+                    />
+                  </div>
+                );
+              })}
 
-              <div
-                className="sprite-entity is-toned-building"
-                style={{ left: '53%', bottom: '69%', width: '17%', zIndex: 1, pointerEvents: 'none', opacity: 0.9 }}
-                aria-hidden="true"
-              >
-                <img
-                  className="sprite-entity-img"
-                  src="/assets/worlds/academic.png"
-                  alt=""
-                  width={860}
-                  height={670}
-                  draggable={false}
-                />
-              </div>
+              {LAMP_POINTS.map((lamp) => (
+                <div
+                  key={lamp.id}
+                  className="postcard-mini-lamp"
+                  style={{
+                    left: `${(lamp.x / WORLD_W) * 100}%`,
+                    top: `${((lamp.y - 128) / WORLD_H) * 100}%`,
+                    width: `${(52 / WORLD_W) * 100}%`,
+                  }}
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 52 138" fill="none" style={{ width: '100%', height: 'auto', display: 'block' }}>
+                    <ellipse cx="26" cy="130" rx="15" ry="5" fill="rgba(23,43,40,0.34)" />
+                    <path d="M18 128 L20 108 L32 108 L34 128 Z" fill="#283E48" stroke="#2A211B" strokeWidth="1.6" strokeLinejoin="round" />
+                    <rect x="17" y="104" width="18" height="6" rx="2" fill="#A44E36" stroke="#2A211B" strokeWidth="1.4" />
+                    <rect x="23" y="42" width="6" height="62" fill="#283E48" stroke="#2A211B" strokeWidth="1.5" />
+                    <path d="M16 44 C10 44, 10 34, 18 34 L34 34 C42 34, 42 44, 36 44" stroke="#2A211B" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+                    <rect x="17" y="40" width="18" height="4" rx="1.5" fill="#D5B778" stroke="#2A211B" strokeWidth="1.3" />
+                    <path d="M18 40 L14 19 L38 19 L34 40 Z" fill="#FFEBA8" fillOpacity="0.92" stroke="#2A211B" strokeWidth="1.8" strokeLinejoin="round" />
+                    <circle cx="26" cy="30" r="3.4" fill="#FFF8DC" />
+                    <path d="M11 19 L26 6 L41 19 Z" fill="#172B28" stroke="#2A211B" strokeWidth="1.8" strokeLinejoin="round" />
+                    <circle cx="26" cy="4.5" r="3" fill="#D5B778" stroke="#2A211B" strokeWidth="1.3" />
+                  </svg>
+                </div>
+              ))}
 
-              {mainStreetHotspots.map((spot) => {
+              {allCityLandmarks.map((spot) => {
                 const isActive = activeHotspot?.id === spot.id;
+                const isBrightLandmark = spot.districtId === 'campus';
                 return (
                   <div
                     key={spot.id}
-                    className={`sprite-entity ${isActive ? 'is-active' : ''}`}
+                    className={`sprite-entity ${isBrightLandmark ? 'is-toned-building' : ''} ${isActive ? 'is-active' : ''}`}
                     style={{
-                      left: `${spot.leftPct}%`,
-                      bottom: `${spot.bottomPct}%`,
-                      width: `${spot.widthPct}%`,
-                      zIndex: spot.zIndex,
+                      left: `${(spot.worldX / WORLD_W) * 100}%`,
+                      top: `${(spot.worldY / WORLD_H) * 100}%`,
+                      width: `${(spot.worldWidth / WORLD_W) * 100}%`,
+                      zIndex: spot.worldZ,
                     }}
                   >
                     {spot.districtId === 'career' && (
-                      <span className="tram-headlight-cone" aria-hidden="true" />
-                    )}
-                    {spot.districtId === 'contact' && (
-                      <>
-                        <span className="steam-plume" aria-hidden="true" />
-                        <span className="steam-plume steam-plume-2" aria-hidden="true" />
-                      </>
+                      <span className="tram-headlight-cone postcard-mini-beam" aria-hidden="true" />
                     )}
                     {(spot.districtId === 'projects' ||
                       spot.districtId === 'creative' ||
+                      spot.districtId === 'campus' ||
+                      spot.districtId === 'life' ||
+                      spot.districtId === 'aspirations' ||
                       spot.districtId === 'contact') && (
                       <span
-                        className="window-glow-pool"
+                        className="window-glow-pool postcard-mini-glow"
                         style={{ left: '50%', top: '56%' }}
                         aria-hidden="true"
                       />

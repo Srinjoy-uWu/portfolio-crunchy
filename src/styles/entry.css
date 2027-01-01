@@ -306,7 +306,7 @@
   position: relative;
   z-index: 2;
   min-height: 220px;
-  aspect-ratio: 1408 / 768;
+  aspect-ratio: 16 / 9;
   width: 100%;
   overflow: hidden;
   border-radius: 6px;
@@ -898,4 +898,24 @@ html[data-time='night'] .mode-stub-badge {
   .mode-stub-card {
     padding: var(--space-5);
   }
+}
+
+.postcard-mini-filler {
+  pointer-events: none;
+}
+
+.postcard-mini-lamp {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.postcard-mini-glow {
+  width: 38%;
+  height: 38%;
+}
+
+.postcard-mini-beam {
+  width: 58%;
+  height: 28%;
 }
