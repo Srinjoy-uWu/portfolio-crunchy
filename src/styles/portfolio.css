@@ -1469,3 +1469,9 @@ html[data-time='night'] .folio-skill-card:hover {
     opacity: 0;
   }
 }
+
+.folio-expand-card.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(164, 78, 54, 0.2), 0 12px 26px -14px rgba(164, 78, 54, 0.45);
+  transition: border-color 280ms var(--ease-enter), box-shadow 360ms var(--ease-enter);
+}

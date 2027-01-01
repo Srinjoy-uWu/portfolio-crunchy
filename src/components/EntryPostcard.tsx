@@ -355,7 +355,7 @@ export function EntryPostcard({
                 className="btn btn-primary"
                 onPointerMove={handleBtnMove}
                 onPointerLeave={handleBtnLeave}
-                onClick={() => handleChooseMode('world', 'main-street')}
+                onClick={() => handleChooseMode('world', 'overview')}
               >
                 <Compass size={18} strokeWidth={2} aria-hidden="true" />
                 <span>{profile.exploreCta}</span>
@@ -431,14 +431,14 @@ export function EntryPostcard({
             className="postcard-window"
             onPointerMove={handleWindowMove}
             onPointerLeave={handleWindowLeave}
-            onClick={() => handleChooseMode('world', 'main-street')}
+            onClick={() => handleChooseMode('world', 'overview')}
             role="button"
             tabIndex={0}
             aria-label="Enter the full 2.5D interactive city world"
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                handleChooseMode('world', 'main-street');
+                handleChooseMode('world', 'overview');
               }
             }}
             style={{ cursor: 'pointer' }}

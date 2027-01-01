@@ -15,7 +15,6 @@ import type { FormEvent } from 'react';
 import { allCityLandmarks } from '../content/districts';
 import type { DistrictId } from '../content/districts';
 import {
-  aspirations,
   certifications,
   educationEntries,
   experienceEntries,
@@ -216,7 +215,9 @@ export function PortfolioView({
   const [contactHighlighted, setContactHighlighted] = useState(false);
   const [contactInView, setContactInView] = useState(false);
   const [profilesOpen, setProfilesOpen] = useState(false);
+  const [freelanceHighlighted, setFreelanceHighlighted] = useState(false);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const freelanceRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = document.getElementById('contact');
@@ -231,9 +232,8 @@ export function PortfolioView({
     return () => obs.disconnect();
   }, []);
 
-  const focusContactForm = (prefill?: string) => {
-    setIntent(prefill ? 'freelance' : 'contact');
-    if (prefill && !message.trim()) setMessage(prefill);
+  const focusContactForm = () => {
+    setIntent('contact');
     setContactHighlighted(true);
     nameInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     window.setTimeout(() => {
@@ -242,8 +242,16 @@ export function PortfolioView({
     window.setTimeout(() => setContactHighlighted(false), 2200);
   };
 
+  const openFreelanceSection = () => {
+    setIntent('freelance');
+    setProfilesOpen(true);
+    setFreelanceHighlighted(true);
+    freelanceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => setFreelanceHighlighted(false), 2200);
+  };
+
   const bazaarLandmark =
-    allCityLandmarks.find((l) => l.districtId === 'bazaar') ?? allCityLandmarks[0];
+    allCityLandmarks.find((l) => l.districtId === 'projects') ?? allCityLandmarks[0];
 
   const visibleProjects =
     filter === 'All' ? projects : projects.filter((p) => p.category === filter);
@@ -423,7 +431,7 @@ export function PortfolioView({
               className="hud-btn hud-btn-primary"
               title="Explore 2.5D World"
               aria-label="Explore 2.5D World"
-              onClick={() => onNavigate('world', 'main-street')}
+              onClick={() => onNavigate('world', 'overview')}
             >
               <Compass size={16} />
               <span className="folio-btn-label">Explore World</span>
@@ -490,7 +498,7 @@ export function PortfolioView({
             </div>
             <div className="folio-meta-row">
               <span className="folio-meta-key">Sections</span>
-              <span className="folio-meta-val">Projects · Career · Life · Aspirations</span>
+              <span className="folio-meta-val">Projects · Career · Life · Plans &amp; Goals</span>
             </div>
           </aside>
         </section>
@@ -504,7 +512,7 @@ export function PortfolioView({
             <button
               type="button"
               className="btn btn-secondary-light"
-              onClick={() => onNavigate('world', 'adda')}
+              onClick={() => onNavigate('world', 'contact')}
             >
               <span>Open in World</span>
               <ArrowUpRight size={16} />
@@ -522,7 +530,7 @@ export function PortfolioView({
             <button
               type="button"
               className="btn btn-secondary-light"
-              onClick={() => onNavigate('world', 'bhagalpur-para')}
+              onClick={() => onNavigate('world', 'campus')}
             >
               <span>Visit Campus</span>
               <ArrowUpRight size={16} />
@@ -716,26 +724,19 @@ export function PortfolioView({
         <section className="folio-section">
           <div className="folio-section-head">
             <div>
-              <span className="folio-section-num">06 / Riverfront Direction</span>
-              <h2 className="folio-section-title">Aspirations &amp; Next Chapters</h2>
+              <span className="folio-section-num">06 / Future Direction</span>
+              <h2 className="folio-section-title">Plans and Goals</h2>
             </div>
             <button
               type="button"
               className="btn btn-secondary-light"
-              onClick={() => onNavigate('world', 'riverfront')}
+              onClick={() => onNavigate('world', 'aspirations')}
             >
-              <span>Open Aspirations</span>
+              <span>Open Plans &amp; Goals</span>
               <ArrowUpRight size={16} />
             </button>
           </div>
-          <p className="folio-body-copy">
-            Long-term directions — explicitly marked as goals rather than completed milestones:
-          </p>
-          <ul className="folio-aspirations">
-            {aspirations.map((goal) => (
-              <li key={goal}>{goal}</li>
-            ))}
-          </ul>
+          <div style={{ minHeight: 84 }} aria-label="Plans and Goals — blank for now" />
         </section>
 
         <section id="contact" className="folio-section">
@@ -763,11 +764,7 @@ export function PortfolioView({
               <button
                 type="button"
                 className="btn btn-secondary-dark folio-invite-btn"
-                onClick={() =>
-                  focusContactForm(
-                    'Hi Srinjoy, I’d like to discuss a freelance project / opportunity.'
-                  )
-                }
+                onClick={openFreelanceSection}
               >
                 <span>Hire for Freelance</span>
                 <ArrowUpRight size={17} />
@@ -778,9 +775,8 @@ export function PortfolioView({
           <div className="folio-contact-grid">
             <div>
               <p className="folio-body-copy">
-                Connect via verified social profiles below, or send a note through the form.
-                The form validates cleanly on the client and is ready to wire to a serverless
-                email endpoint with rate limiting before launch.
+                Connect via social profiles below, or send a note through the form.
+                Messages are stored directly and forwarded to my inbox.
               </p>
               <div className="folio-social-list">
                 {socialLinks.map((link, idx) => (
@@ -806,7 +802,11 @@ export function PortfolioView({
                   </a>
                 ))}
 
-                <div className="folio-expand-card">
+                <div
+                  id="freelance-profiles"
+                  ref={freelanceRef}
+                  className={`folio-expand-card ${freelanceHighlighted ? 'is-highlighted' : ''}`}
+                >
                   <button
                     type="button"
                     className="folio-expand-trigger"

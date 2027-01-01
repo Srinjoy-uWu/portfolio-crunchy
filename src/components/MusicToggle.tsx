@@ -11,7 +11,7 @@ interface MusicToggleProps {
 const TRACKS: { id: MusicTrackId; label: string; desc: string }[] = [
   { id: 'off', label: 'Muted', desc: 'Silence' },
   { id: 'chai', label: 'Morning Chai', desc: 'Soft drone & chimes' },
-  { id: 'river', label: 'Riverfront Dusk', desc: 'Gentle river breeze' },
+  { id: 'river', label: 'Evening Breeze', desc: 'Gentle dusk wind' },
   { id: 'night', label: 'Monsoon Night', desc: 'Calm rain & tones' },
 ];
 

@@ -22,8 +22,8 @@ export function BuildingInterior({
   onExitToStreet,
   onOpenPortfolio,
 }: BuildingInteriorProps) {
-  const isBazaar = landmark.districtId === 'bazaar';
-  const isIIIT = landmark.districtId === 'bhagalpur-para';
+  const isBazaar = landmark.districtId === 'projects';
+  const isIIIT = landmark.districtId === 'campus';
   const [inspectProjectId, setInspectProjectId] = useState<string | null>(null);
 
   return (
@@ -98,7 +98,7 @@ export function BuildingInterior({
         )}
 
         {isBazaar ? (
-          <section className="interior-shelves" aria-label="Bazaar project shelves">
+          <section className="interior-shelves" aria-label="Project shelves">
             <h2 className="interior-section-heading">Supermarket Shelves — Projects</h2>
             <div className="interior-shelf-grid">
               {projects.map((proj) => (

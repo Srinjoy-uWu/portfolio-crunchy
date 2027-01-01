@@ -164,7 +164,7 @@ export default function Showcase3DModal({
   onOpenPortfolio,
 }: Showcase3DModalProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const isBazaar = landmark.districtId === 'bazaar';
+  const isBazaar = landmark.districtId === 'projects';
   const [selectedProjectId, setSelectedProjectId] = useState(
     initialProjectId ?? projects[0].id
   );
@@ -451,7 +451,7 @@ export default function Showcase3DModal({
           <div>
             <div className="showcase-info-top">
               <span className="showcase-tag">
-                {isBazaar ? `Bazaar · ${activeProject.category}` : landmark.tag}
+                {isBazaar ? `Projects · ${activeProject.category}` : landmark.tag}
               </span>
               <button
                 type="button"

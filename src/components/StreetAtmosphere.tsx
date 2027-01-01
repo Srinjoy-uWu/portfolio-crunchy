@@ -1,154 +1,156 @@
 import type { CSSProperties } from 'react';
-
-export function TaxiSprite({ flipped = false }: { flipped?: boolean }) {
-  return (
-    <div
-      className="taxi-sprite-wrap"
-      style={{ transform: flipped ? 'scaleX(-1)' : 'scaleX(1)' }}
-    >
-      <span className="taxi-headlight-cone" aria-hidden="true" />
-      <svg
-        width="92"
-        height="48"
-        viewBox="0 0 92 48"
-        fill="none"
-        aria-hidden="true"
-      >
-        <ellipse cx="46" cy="42" rx="38" ry="4.5" fill="rgba(23,43,40,0.34)" />
-        <path
-          d="M10 34 L12 24 C14 21, 20 19, 27 18 L34 9 C36 6, 40 5, 50 5 C60 5, 65 7, 68 11 L73 19 C80 20, 84 22, 85 26 L86 34 C86 36, 84 37, 81 37 L14 37 C11 37, 10 36, 10 34 Z"
-          fill="#D6A34C"
-          stroke="#2A211B"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M11 29 L85 29 L85 34 C85 36, 83 37, 81 37 L14 37 C11 37, 11 35, 11 29 Z"
-          fill="#283E48"
-          stroke="#2A211B"
-          strokeWidth="1.3"
-        />
-        <path
-          d="M35 11 L49 11 L49 19 L30 19 Z"
-          fill="#EAD9BC"
-          stroke="#2A211B"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M52 11 L63 11 C65 11, 66 12, 68 19 L52 19 Z"
-          fill="#EAD9BC"
-          stroke="#2A211B"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
-        />
-        <rect
-          x="44"
-          y="2"
-          width="14"
-          height="4.5"
-          rx="1.2"
-          fill="#FAF6EE"
-          stroke="#2A211B"
-          strokeWidth="1"
-        />
-        <circle cx="84" cy="25" r="3.2" fill="#FFF3C4" stroke="#2A211B" strokeWidth="1.2" />
-        <rect x="9.5" y="24" width="2.6" height="5" rx="1" fill="#A44E36" />
-        <line x1="50" y1="19" x2="50" y2="36" stroke="#2A211B" strokeWidth="1" opacity="0.6" />
-        <line x1="41" y1="23" x2="46" y2="23" stroke="#2A211B" strokeWidth="1.4" strokeLinecap="round" />
-        <line x1="55" y1="23" x2="60" y2="23" stroke="#2A211B" strokeWidth="1.4" strokeLinecap="round" />
-        <circle cx="27" cy="36.5" r="7" fill="#2A211B" />
-        <circle cx="27" cy="36.5" r="3.2" fill="#EAD9BC" />
-        <circle cx="67" cy="36.5" r="7" fill="#2A211B" />
-        <circle cx="67" cy="36.5" r="3.2" fill="#EAD9BC" />
-      </svg>
-    </div>
-  );
-}
-
-const LAMP_POSITIONS: { x: number; y: number; scale: number }[] = [
-  { x: 525, y: 555, scale: 0.92 },
-  { x: 965, y: 455, scale: 0.88 },
-  { x: 1410, y: 535, scale: 0.95 },
-  { x: 1030, y: 805, scale: 1.05 },
-  { x: 640, y: 925, scale: 1.08 },
-  { x: 1585, y: 880, scale: 1.04 },
-];
+import { LAMP_POINTS } from '../content/districts';
 
 const PETALS: { x: string; delay: string; dur: string; color: string }[] = [
-  { x: '18%', delay: '0s', dur: '13s', color: '#D6A34C' },
-  { x: '34%', delay: '2.4s', dur: '16s', color: '#A44E36' },
-  { x: '52%', delay: '1.1s', dur: '14.5s', color: '#EAD9BC' },
-  { x: '68%', delay: '4.2s', dur: '15s', color: '#D6A34C' },
-  { x: '81%', delay: '0.8s', dur: '17s', color: '#B65C3D' },
-  { x: '44%', delay: '6s', dur: '13.5s', color: '#D5B778' },
+  { x: '6%', delay: '0s', dur: '15s', color: '#D6A34C' },
+  { x: '16%', delay: '3.2s', dur: '17s', color: '#A44E36' },
+  { x: '26%', delay: '1.1s', dur: '15.5s', color: '#EAD9BC' },
+  { x: '36%', delay: '4.6s', dur: '16.5s', color: '#D6A34C' },
+  { x: '46%', delay: '0.8s', dur: '18s', color: '#B65C3D' },
+  { x: '56%', delay: '5.5s', dur: '14.5s', color: '#D5B778' },
+  { x: '66%', delay: '2.1s', dur: '16s', color: '#EAD9BC' },
+  { x: '76%', delay: '3.8s', dur: '15s', color: '#A44E36' },
+  { x: '86%', delay: '1.7s', dur: '17.5s', color: '#D6A34C' },
+  { x: '94%', delay: '2.9s', dur: '15s', color: '#EAD9BC' },
 ];
 
-export function StreetAtmosphere() {
+const DUST_MOTES: { left: string; top: string; size: number; delay: string; dur: string }[] = [
+  { left: '8%', top: '24%', size: 4, delay: '0s', dur: '10s' },
+  { left: '14%', top: '36%', size: 3, delay: '1.8s', dur: '11s' },
+  { left: '21%', top: '18%', size: 5, delay: '0.6s', dur: '12s' },
+  { left: '28%', top: '44%', size: 3, delay: '3.1s', dur: '10.5s' },
+  { left: '35%', top: '28%', size: 4, delay: '2.4s', dur: '9.5s' },
+  { left: '42%', top: '52%', size: 3, delay: '4.2s', dur: '11.5s' },
+  { left: '49%', top: '22%', size: 5, delay: '1.2s', dur: '10.8s' },
+  { left: '56%', top: '38%', size: 4, delay: '3.8s', dur: '13s' },
+  { left: '63%', top: '26%', size: 3, delay: '5.1s', dur: '10s' },
+  { left: '70%', top: '46%', size: 4, delay: '2.9s', dur: '11.2s' },
+  { left: '77%', top: '32%', size: 3, delay: '0.4s', dur: '12.5s' },
+  { left: '84%', top: '56%', size: 4, delay: '4.7s', dur: '9.8s' },
+  { left: '91%', top: '28%', size: 3, delay: '1.5s', dur: '11.8s' },
+  { left: '18%', top: '62%', size: 4, delay: '3.4s', dur: '10.2s' },
+  { left: '38%', top: '68%', size: 3, delay: '0.9s', dur: '12.2s' },
+  { left: '58%', top: '64%', size: 5, delay: '2.2s', dur: '11.6s' },
+  { left: '74%', top: '66%', size: 3, delay: '4.5s', dur: '10.4s' },
+  { left: '88%', top: '60%', size: 4, delay: '1.1s', dur: '12.8s' },
+];
+
+const TREE_LEAF_ORIGINS = [
+  { x: 1379, y: 1194 },
+  { x: 814, y: 926 },
+  { x: 2237, y: 972 },
+  { x: 2889, y: 686 },
+];
+
+interface StreetAtmosphereProps {
+  editMode?: boolean;
+  selectedEditId?: string | null;
+  getLampPos?: (id: string, x: number, y: number) => { worldX: number; worldY: number };
+  onLampDragStart?: (id: string, clientX: number, clientY: number, x: number, y: number) => void;
+}
+
+export function StreetAtmosphere({
+  editMode = false,
+  selectedEditId = null,
+  getLampPos,
+  onLampDragStart,
+}: StreetAtmosphereProps = {}) {
   return (
     <div className="street-atmosphere" aria-hidden="true">
-      {LAMP_POSITIONS.map((lamp, idx) => (
-        <div
-          key={idx}
-          className="street-lamp"
-          style={
-            {
-              left: lamp.x,
-              top: lamp.y,
-              '--lamp-scale': lamp.scale,
-            } as CSSProperties
-          }
-        >
+      {LAMP_POINTS.map((lamp, idx) => {
+        const pos = getLampPos ? getLampPos(lamp.id, lamp.x, lamp.y) : { worldX: lamp.x, worldY: lamp.y };
+        const isSelected = editMode && selectedEditId === lamp.id;
+        return (
+          <div
+            key={lamp.id}
+            className={`street-lamp ${isSelected ? 'is-edit-selected' : ''}`}
+            style={
+              {
+                left: pos.worldX,
+                top: pos.worldY - 128,
+                '--lamp-scale': 1.05,
+                pointerEvents: editMode ? 'auto' : 'none',
+                cursor: editMode ? 'grab' : undefined,
+                zIndex: editMode ? 45 : undefined,
+              } as CSSProperties
+            }
+            onPointerDown={(e) => {
+              if (!editMode || !onLampDragStart) return;
+              e.stopPropagation();
+              onLampDragStart(lamp.id, e.clientX, e.clientY, pos.worldX, pos.worldY);
+            }}
+          >
           <span className="lamp-pool" />
-          <svg width="36" height="96" viewBox="0 0 36 96" fill="none">
-            <ellipse cx="18" cy="91" rx="10" ry="3.2" fill="rgba(23,43,40,0.32)" />
-            <rect x="14.5" y="76" width="7" height="15" rx="2" fill="#283E48" stroke="#1C1B18" strokeWidth="1" />
-            <rect x="16.4" y="28" width="3.2" height="50" fill="#283E48" stroke="#1C1B18" strokeWidth="0.9" />
-            <path d="M11 29 L25 29" stroke="#1C1B18" strokeWidth="2.2" strokeLinecap="round" />
-            <path
-              d="M12 29 L10 15 L26 15 L24 29 Z"
-              fill="#FFF1BF"
-              fillOpacity="0.88"
-              stroke="#1C1B18"
-              strokeWidth="1.2"
-            />
-            <path d="M8 15 L18 6 L28 15 Z" fill="#172B28" stroke="#1C1B18" strokeWidth="1.1" />
-            <circle cx="18" cy="5.5" r="2" fill="#D5B778" />
+          <span className="lamp-moth lamp-moth-1" style={{ animationDelay: `${idx * 0.4}s` }} />
+          <span className="lamp-moth lamp-moth-2" style={{ animationDelay: `${idx * 0.65 + 1.1}s` }} />
+          <svg width="52" height="138" viewBox="0 0 52 138" fill="none">
+            <ellipse cx="26" cy="130" rx="15" ry="5" fill="rgba(23,43,40,0.34)" />
+            <path d="M18 128 L20 108 L32 108 L34 128 Z" fill="#283E48" stroke="#2A211B" strokeWidth="1.6" strokeLinejoin="round" />
+            <rect x="17" y="104" width="18" height="6" rx="2" fill="#A44E36" stroke="#2A211B" strokeWidth="1.4" />
+            <rect x="23" y="42" width="6" height="62" fill="#283E48" stroke="#2A211B" strokeWidth="1.5" />
+            <path d="M16 44 C10 44, 10 34, 18 34 L34 34 C42 34, 42 44, 36 44" stroke="#2A211B" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+            <rect x="17" y="40" width="18" height="4" rx="1.5" fill="#D5B778" stroke="#2A211B" strokeWidth="1.3" />
+            <path d="M18 40 L14 19 L38 19 L34 40 Z" fill="#FFEBA8" fillOpacity="0.92" stroke="#2A211B" strokeWidth="1.8" strokeLinejoin="round" />
+            <line x1="26" y1="19" x2="26" y2="40" stroke="#2A211B" strokeWidth="1.3" />
+            <circle cx="26" cy="30" r="3.4" fill="#FFF8DC" />
+            <path d="M11 19 L26 6 L41 19 Z" fill="#172B28" stroke="#2A211B" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M17 19 L26 11 L35 19" stroke="#D5B778" strokeWidth="1.2" opacity="0.8" />
+            <circle cx="26" cy="4.5" r="3" fill="#D5B778" stroke="#2A211B" strokeWidth="1.3" />
           </svg>
+          </div>
+        );
+      })}
+
+      {TREE_LEAF_ORIGINS.map((tree, tIdx) => (
+        <div
+          key={`leaves-${tIdx}`}
+          className="tree-leaves-emitter"
+          style={{ left: tree.x, top: tree.y }}
+        >
+          <span className="falling-leaf leaf-1" style={{ animationDelay: `${tIdx * 0.9}s` }} />
+          <span className="falling-leaf leaf-2" style={{ animationDelay: `${tIdx * 1.3 + 2.1}s` }} />
+          <span className="falling-leaf leaf-3" style={{ animationDelay: `${tIdx * 0.7 + 3.8}s` }} />
         </div>
       ))}
 
-      <svg
-        className="festoon-wire"
-        style={{ left: 950, top: 390, width: 575, height: 110 }}
-        viewBox="0 0 575 110"
-        fill="none"
-      >
-        <path
-          d="M 8 22 Q 288 106 567 16"
-          stroke="#2A211B"
-          strokeWidth="1.4"
-          opacity="0.55"
-        />
-        {Array.from({ length: 13 }).map((_, i) => {
-          const t = (i + 1) / 14;
-          const x = 8 + (567 - 8) * t;
-          const y = (1 - t) * (1 - t) * 22 + 2 * (1 - t) * t * 106 + t * t * 16;
-          return (
-            <g key={i} className="festoon-bulb" style={{ animationDelay: `${i * 0.28}s` }}>
-              <circle cx={x} cy={y + 4} r="3.4" fill="#FFE79E" stroke="#514334" strokeWidth="0.8" />
-            </g>
-          );
-        })}
-      </svg>
-
       <div className="bird-flock">
-        <svg className="bird-svg" width="54" height="22" viewBox="0 0 54 22" fill="none">
-          <path d="M2 10 Q8 2 14 10 Q20 2 26 10" stroke="#283E48" strokeWidth="1.6" strokeLinecap="round" opacity="0.65" />
-          <path d="M26 16 Q30 10 34 16 Q38 10 42 16" stroke="#283E48" strokeWidth="1.3" strokeLinecap="round" opacity="0.5" />
-          <path d="M36 7 Q41 1 46 7 Q50 1 53 7" stroke="#283E48" strokeWidth="1.2" strokeLinecap="round" opacity="0.45" />
+        <svg className="bird-svg" width="60" height="24" viewBox="0 0 60 24" fill="none">
+          <path d="M2 11 Q8 3 14 11 Q20 3 26 11" stroke="#283E48" strokeWidth="1.6" strokeLinecap="round" opacity="0.62" />
+          <path d="M28 17 Q32 11 36 17 Q40 11 44 17" stroke="#283E48" strokeWidth="1.3" strokeLinecap="round" opacity="0.48" />
+          <path d="M39 7 Q44 1 49 7 Q54 1 58 7" stroke="#283E48" strokeWidth="1.2" strokeLinecap="round" opacity="0.44" />
         </svg>
       </div>
+
+      <div className="bird-flock bird-flock-2">
+        <svg className="bird-svg" width="44" height="18" viewBox="0 0 44 18" fill="none">
+          <path d="M2 9 Q7 2 12 9 Q17 2 22 9" stroke="#514334" strokeWidth="1.4" strokeLinecap="round" opacity="0.48" />
+          <path d="M24 13 Q28 7 32 13 Q36 7 40 13" stroke="#514334" strokeWidth="1.2" strokeLinecap="round" opacity="0.4" />
+        </svg>
+      </div>
+
+      <div className="bird-flock bird-flock-3">
+        <svg className="bird-svg" width="48" height="20" viewBox="0 0 48 20" fill="none">
+          <path d="M2 12 Q8 4 14 12 Q20 4 26 12" stroke="#365B49" strokeWidth="1.3" strokeLinecap="round" opacity="0.52" />
+          <path d="M28 8 Q34 2 40 8" stroke="#365B49" strokeWidth="1.1" strokeLinecap="round" opacity="0.44" />
+        </svg>
+      </div>
+
+      <div className="sunbeam-wash" aria-hidden="true" />
+      <div className="ambient-vignette" aria-hidden="true" />
+      {DUST_MOTES.map((d, i) => (
+        <span
+          key={`dust-${i}`}
+          className="sun-dust-mote"
+          style={{
+            left: d.left,
+            top: d.top,
+            width: d.size,
+            height: d.size,
+            animationDelay: d.delay,
+            animationDuration: d.dur,
+          }}
+        />
+      ))}
 
       {PETALS.map((p, i) => (
         <span

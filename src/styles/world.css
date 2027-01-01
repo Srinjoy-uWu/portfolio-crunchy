@@ -1311,3 +1311,699 @@ html[data-time='night'] .world-dust {
     animation: none !important;
   }
 }
+
+.world-canvas-expanded {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.world-filler {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.world-filler-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 18px rgba(23, 43, 40, 0.2));
+}
+
+.world-filler-tree .world-filler-img {
+  filter: drop-shadow(0 12px 14px rgba(23, 43, 40, 0.16));
+}
+
+.world-campus-plaque {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  transform: translate3d(-50%, 0, 0);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(246, 241, 231, 0.92);
+  border: 1px solid rgba(40, 62, 72, 0.28);
+  box-shadow: 0 6px 14px -8px rgba(23, 43, 40, 0.35);
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.world-campus-plaque-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+html[data-time='night'] .world-campus-plaque {
+  background: rgba(23, 43, 40, 0.9);
+  border-color: rgba(214, 163, 76, 0.4);
+}
+
+html[data-time='night'] .world-campus-plaque-title {
+  color: #EAD9BC;
+}
+
+.street-car-gpu {
+  left: 0;
+  top: 0;
+  will-change: transform;
+  transform: translate3d(620px, 1230px, 0);
+}
+
+.taxi-sprite-wrap {
+  position: relative;
+  display: inline-block;
+  transform-origin: center center;
+}
+
+.taxi-ground-shadow {
+  position: absolute;
+  left: 14%;
+  right: 12%;
+  bottom: 6px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(23, 43, 40, 0.34), transparent 72%);
+  pointer-events: none;
+}
+
+.taxi-sprite-img {
+  position: relative;
+  display: block;
+  width: 154px;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(23, 43, 40, 0.2));
+}
+
+.world-npc-gpu {
+  left: 0;
+  top: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 56px;
+  height: 114px;
+  display: grid;
+  place-items: end center;
+  cursor: pointer;
+  will-change: transform;
+  transform-origin: center bottom;
+}
+
+.npc-ground-shadow {
+  position: absolute;
+  bottom: 2px;
+  width: 34px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(23, 43, 40, 0.28);
+  pointer-events: none;
+}
+
+.world-npc-img {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(23, 43, 40, 0.2));
+}
+
+.madhubani-medallion {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bird-flock-2 {
+  top: 28%;
+  animation-delay: -9s;
+  animation-duration: 34s;
+}
+
+.world-minimap-host {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.world-minimap-host > * {
+  pointer-events: auto;
+}
+
+.minimap-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: transform 280ms var(--ease-tactile), border-color 260ms var(--ease-enter);
+}
+
+.minimap-toggle:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.minimap-surface {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: crosshair;
+  background-image:
+    linear-gradient(45deg, rgba(164, 78, 54, 0.08) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(164, 78, 54, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.minimap-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.minimap-dot-filler {
+  width: 5px;
+  height: 5px;
+  background: rgba(81, 67, 52, 0.42);
+}
+
+.minimap-dot-campus {
+  width: 7px;
+  height: 7px;
+  background: #283E48;
+  border: 1px solid #EAD9BC;
+}
+
+.minimap-dot-main {
+  width: 9px;
+  height: 9px;
+  background: #A44E36;
+  border: 1.5px solid #FAF6EE;
+  box-shadow: 0 2px 6px rgba(23, 43, 40, 0.3);
+}
+
+.minimap-dot-main.is-active {
+  background: #D6A34C;
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.minimap-viewport-rect {
+  position: absolute;
+  border: 1.5px solid #A44E36;
+  background: rgba(164, 78, 54, 0.14);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .world-minimap-host {
+    right: 12px;
+    bottom: 118px;
+  }
+
+  .minimap-surface {
+    transform: scale(0.84);
+    transform-origin: bottom right;
+  }
+}
+
+.street-infrastructure {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.band-footpath {
+  position: absolute;
+  left: 0;
+  background:
+    linear-gradient(to bottom, #D7C2A0 0%, #CBB38E 82%, #A44E36 84%, #8F432E 100%);
+  box-shadow: inset 0 2px 0 rgba(250, 246, 238, 0.45);
+}
+
+.band-footpath::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(81, 67, 52, 0.14) 0px,
+      rgba(81, 67, 52, 0.14) 1px,
+      transparent 1px,
+      transparent 68px
+    );
+  opacity: 0.7;
+}
+
+.band-road {
+  position: absolute;
+  left: 0;
+  background:
+    linear-gradient(to bottom, #5B544B 0%, #4E4841 50%, #433E38 100%);
+  border-top: 4px solid #D6A34C;
+  border-bottom: 4px solid #D6A34C;
+  box-shadow: inset 0 10px 24px rgba(23, 21, 18, 0.25), inset 0 -10px 24px rgba(23, 21, 18, 0.25);
+}
+
+.band-road-stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 5px;
+  transform: translateY(-50%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(234, 217, 188, 0.72) 0px,
+    rgba(234, 217, 188, 0.72) 48px,
+    transparent 48px,
+    transparent 104px
+  );
+}
+
+.band-tram-tracks {
+  position: absolute;
+  left: 0;
+  background:
+    linear-gradient(to bottom, #8A7A68 0%, #7C6E5D 50%, #6D6051 100%);
+  border-top: 3px solid #514334;
+  border-bottom: 3px solid #514334;
+}
+
+.tram-sleepers {
+  position: absolute;
+  inset: 24px 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(56, 41, 30, 0.65) 0px,
+    rgba(56, 41, 30, 0.65) 14px,
+    transparent 14px,
+    transparent 52px
+  );
+}
+
+.tram-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(to bottom, #D7CBB6 0%, #6B655D 65%, #2A211B 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.tram-rail-1 {
+  top: 48px;
+}
+
+.tram-rail-2 {
+  bottom: 48px;
+}
+
+.world-filler {
+  pointer-events: auto;
+  transition: transform 280ms var(--ease-tactile);
+}
+
+.world-filler.is-hovered {
+  transform: translate3d(0, -5px, 0);
+}
+
+.world-filler.is-hovered .world-filler-img {
+  filter:
+    drop-shadow(0 20px 24px rgba(23, 43, 40, 0.28))
+    drop-shadow(0 0 0 1px rgba(214, 163, 76, 0.6));
+}
+
+.world-filler .world-campus-plaque {
+  opacity: 0.92;
+  transition:
+    opacity 240ms var(--ease-enter),
+    transform 280ms var(--ease-tactile),
+    border-color 240ms var(--ease-enter);
+}
+
+.world-filler-tree .world-campus-plaque {
+  opacity: 0;
+}
+
+.world-filler.is-hovered .world-campus-plaque {
+  opacity: 1;
+  transform: translate3d(-50%, -4px, 0);
+  border-color: var(--accent);
+}
+
+.taxi-sprite-img {
+  width: 114px;
+}
+
+.street-cycle-gpu {
+  left: 0;
+  top: 0;
+  will-change: transform;
+  z-index: 26;
+}
+
+.cycle-sprite-wrap {
+  position: relative;
+  display: inline-block;
+  transform-origin: center center;
+}
+
+.cycle-ground-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 2px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(23, 43, 40, 0.34), transparent 72%);
+  pointer-events: none;
+}
+
+.cycle-sprite-img {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(23, 43, 40, 0.22));
+}
+
+.world-npc-gpu {
+  width: 38px;
+  height: 74px;
+  z-index: 24;
+}
+
+.world-npc-img {
+  width: 32px;
+}
+
+.npc-ground-shadow {
+  width: 24px;
+  height: 7px;
+}
+
+.street-car-gpu {
+  z-index: 25;
+}
+
+.world-hud-bottom-compact {
+  justify-content: flex-end;
+}
+
+.world-ground-layer {
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lamp-moth {
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: #FFF3B8;
+  box-shadow: 0 0 8px 2px rgba(255, 224, 125, 0.8);
+  opacity: 0.25;
+  animation: lampMothOrbit 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lamp-moth-2 {
+  width: 2.5px;
+  height: 2.5px;
+  animation-duration: 7.2s;
+  animation-direction: reverse;
+}
+
+html[data-time='dusk'] .lamp-moth,
+html[data-time='night'] .lamp-moth {
+  opacity: 0.92;
+}
+
+@keyframes lampMothOrbit {
+  0%, 100% { transform: translate3d(-12px, -4px, 0) scale(0.8); }
+  25% { transform: translate3d(8px, -12px, 0) scale(1.15); }
+  50% { transform: translate3d(16px, 4px, 0) scale(0.9); }
+  75% { transform: translate3d(-6px, 10px, 0) scale(1.1); }
+}
+
+.tree-leaves-emitter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.falling-leaf {
+  position: absolute;
+  width: 9px;
+  height: 6px;
+  border-radius: 0 8px 0 8px;
+  background: #6E8F5B;
+  opacity: 0;
+  animation: leafDrift 9s ease-in-out infinite;
+}
+
+.leaf-2 {
+  background: #B88B44;
+  animation-duration: 11s;
+}
+
+.leaf-3 {
+  background: #A44E36;
+  animation-duration: 10s;
+}
+
+@keyframes leafDrift {
+  0% { transform: translate3d(-16px, -18px, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.82; }
+  45% { transform: translate3d(28px, 52px, 0) rotate(130deg); }
+  75% { transform: translate3d(-8px, 128px, 0) rotate(240deg); opacity: 0.65; }
+  100% { transform: translate3d(22px, 185px, 0) rotate(360deg); opacity: 0; }
+}
+
+.sun-dust-mote {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 244, 210, 0.78);
+  box-shadow: 0 0 6px rgba(214, 163, 76, 0.5);
+  pointer-events: none;
+  animation: sunDustFloat 10s ease-in-out infinite;
+}
+
+html[data-time='night'] .sun-dust-mote {
+  background: rgba(255, 224, 130, 0.9);
+  box-shadow: 0 0 10px 2px rgba(214, 163, 76, 0.65);
+}
+
+@keyframes sunDustFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.2; }
+  35% { transform: translate3d(18px, -22px, 0); opacity: 0.78; }
+  70% { transform: translate3d(-12px, -42px, 0); opacity: 0.55; }
+}
+
+.bird-flock-3 {
+  top: 42%;
+  animation-delay: -17s;
+  animation-duration: 38s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-moth,
+  .falling-leaf,
+  .sun-dust-mote {
+    animation: none !important;
+  }
+}
+
+.modular-ground-kit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.modular-tile {
+  position: absolute;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.iso-ground-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.iso-anchor-bottom {
+  transform: translate3d(-50%, -100%, 0);
+}
+
+.world-filler.iso-anchor-bottom.is-hovered {
+  transform: translate3d(-50%, calc(-100% - 5px), 0);
+}
+
+.is-edit-selected {
+  outline: 2px dashed #A44E36;
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+.iso-editor-bar {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+}
+
+.iso-editor-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.iso-ground-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.iso-grid-overlay {
+  z-index: 2;
+}
+
+.chimney-smoke {
+  position: absolute;
+  left: 65%;
+  top: 14%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 224, 206, 0.62) 0%, rgba(214, 198, 174, 0.25) 58%, transparent 100%);
+  pointer-events: none;
+  z-index: 6;
+  animation: chimneyPuff 6.8s ease-out infinite;
+}
+
+.chimney-smoke-2 {
+  left: 67%;
+  animation-delay: 2.2s;
+  width: 30px;
+  height: 30px;
+}
+
+.chimney-smoke-3 {
+  left: 63%;
+  animation-delay: 4.5s;
+  width: 22px;
+  height: 22px;
+}
+
+@keyframes chimneyPuff {
+  0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
+  18% { opacity: 0.58; }
+  65% { transform: translate3d(26px, -68px, 0) scale(1.6); opacity: 0.3; }
+  100% { transform: translate3d(54px, -124px, 0) scale(2.35); opacity: 0; }
+}
+
+.sunbeam-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 42% at 22% 16%, rgba(255, 232, 176, 0.22), transparent 70%),
+    radial-gradient(ellipse 52% 38% at 76% 12%, rgba(255, 218, 146, 0.14), transparent 72%);
+  mix-blend-mode: screen;
+  transition: opacity 420ms var(--ease-enter);
+}
+
+html[data-time='dusk'] .sunbeam-wash {
+  background:
+    radial-gradient(ellipse 68% 48% at 18% 12%, rgba(235, 138, 82, 0.22), transparent 72%),
+    radial-gradient(ellipse 55% 40% at 84% 22%, rgba(92, 68, 118, 0.2), transparent 75%);
+}
+
+html[data-time='night'] .sunbeam-wash {
+  opacity: 0.28;
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 180px rgba(28, 36, 32, 0.24);
+  transition: box-shadow 420ms var(--ease-enter);
+}
+
+html[data-time='dusk'] .ambient-vignette {
+  box-shadow: inset 0 0 210px rgba(42, 26, 22, 0.4);
+}
+
+html[data-time='night'] .ambient-vignette {
+  box-shadow: inset 0 0 240px rgba(10, 18, 22, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chimney-smoke {
+    animation: none !important;
+    opacity: 0.2;
+  }
+}
+
+.world-shell.is-tab-hidden *,
+.world-shell.is-tab-hidden *::before,
+.world-shell.is-tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 720px) {
+  .lamp-moth-2,
+  .bird-flock-3,
+  .sun-dust-mote:nth-of-type(even),
+  .breeze-petal:nth-of-type(even) {
+    display: none;
+  }
+
+  .world-dialogue-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 68px;
+    max-width: none;
+  }
+}
