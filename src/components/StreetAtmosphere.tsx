@@ -42,44 +42,21 @@ const TREE_LEAF_ORIGINS = [
   { x: 2889, y: 686 },
 ];
 
-interface StreetAtmosphereProps {
-  editMode?: boolean;
-  selectedEditId?: string | null;
-  getLampPos?: (id: string, x: number, y: number) => { worldX: number; worldY: number };
-  onLampDragStart?: (id: string, clientX: number, clientY: number, x: number, y: number) => void;
-}
-
-export function StreetAtmosphere({
-  editMode = false,
-  selectedEditId = null,
-  getLampPos,
-  onLampDragStart,
-}: StreetAtmosphereProps = {}) {
+export function StreetAtmosphere() {
   return (
     <div className="street-atmosphere" aria-hidden="true">
-      {LAMP_POINTS.map((lamp, idx) => {
-        const pos = getLampPos ? getLampPos(lamp.id, lamp.x, lamp.y) : { worldX: lamp.x, worldY: lamp.y };
-        const isSelected = editMode && selectedEditId === lamp.id;
-        return (
-          <div
-            key={lamp.id}
-            className={`street-lamp ${isSelected ? 'is-edit-selected' : ''}`}
-            style={
-              {
-                left: pos.worldX,
-                top: pos.worldY - 128,
-                '--lamp-scale': 1.05,
-                pointerEvents: editMode ? 'auto' : 'none',
-                cursor: editMode ? 'grab' : undefined,
-                zIndex: editMode ? 45 : undefined,
-              } as CSSProperties
-            }
-            onPointerDown={(e) => {
-              if (!editMode || !onLampDragStart) return;
-              e.stopPropagation();
-              onLampDragStart(lamp.id, e.clientX, e.clientY, pos.worldX, pos.worldY);
-            }}
-          >
+      {LAMP_POINTS.map((lamp, idx) => (
+        <div
+          key={lamp.id}
+          className="street-lamp"
+          style={
+            {
+              left: lamp.x,
+              top: lamp.y - 128,
+              '--lamp-scale': 1.05,
+            } as CSSProperties
+          }
+        >
           <span className="lamp-pool" />
           <span className="lamp-moth lamp-moth-1" style={{ animationDelay: `${idx * 0.4}s` }} />
           <span className="lamp-moth lamp-moth-2" style={{ animationDelay: `${idx * 0.65 + 1.1}s` }} />
@@ -97,9 +74,8 @@ export function StreetAtmosphere({
             <path d="M17 19 L26 11 L35 19" stroke="#D5B778" strokeWidth="1.2" opacity="0.8" />
             <circle cx="26" cy="4.5" r="3" fill="#D5B778" stroke="#2A211B" strokeWidth="1.3" />
           </svg>
-          </div>
-        );
-      })}
+        </div>
+      ))}
 
       {TREE_LEAF_ORIGINS.map((tree, tIdx) => (
         <div
