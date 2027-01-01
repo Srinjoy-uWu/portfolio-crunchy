@@ -67,17 +67,17 @@ export const WORLD_W = 4000;
 export const WORLD_H = 2250;
 
 export const LAMP_POINTS: { id: string; x: number; y: number }[] = [
-  { id: 'lamp-1', x: 230, y: 1042 },
-  { id: 'lamp-2', x: 554, y: 1195 },
-  { id: 'lamp-3', x: 1047, y: 1422 },
-  { id: 'lamp-4', x: 2049, y: 1406 },
-  { id: 'lamp-5', x: 2140, y: 1205 },
-  { id: 'lamp-6', x: 2692, y: 1115 },
-  { id: 'lamp-7', x: 3104, y: 945 },
-  { id: 'lamp-8', x: 3550, y: 720 },
-  { id: 'lamp-9', x: 2353, y: 1737 },
-  { id: 'lamp-10', x: 2865, y: 1474 },
-  { id: 'lamp-11', x: 3433, y: 1211 },
+  { id: 'lamp-1', x: 157, y: 1070 },
+  { id: 'lamp-2', x: 502, y: 1216 },
+  { id: 'lamp-3', x: 989, y: 1456 },
+  { id: 'lamp-4', x: 1827, y: 1583 },
+  { id: 'lamp-5', x: 2744, y: 2138 },
+  { id: 'lamp-6', x: 2678, y: 1172 },
+  { id: 'lamp-7', x: 3081, y: 985 },
+  { id: 'lamp-8', x: 3435, y: 1914 },
+  { id: 'lamp-9', x: 2438, y: 1784 },
+  { id: 'lamp-10', x: 2921, y: 1505 },
+  { id: 'lamp-11', x: 3532, y: 1224 },
 ];
 
 export const allCityLandmarks: StreetHotspot[] = [
