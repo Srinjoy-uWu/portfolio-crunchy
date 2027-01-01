@@ -54,6 +54,7 @@ export function ExploreWorld({
   const [dragging, setDragging] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [insideBuilding, setInsideBuilding] = useState<StreetHotspot | null>(null);
+  const [promptBuilding, setPromptBuilding] = useState<StreetHotspot | null>(null);
   const [dialogue, setDialogue] = useState<{ title: string; text: string } | null>(null);
   const [tabHidden, setTabHidden] = useState(false);
 
@@ -119,8 +120,18 @@ export function ExploreWorld({
 
   useEffect(() => {
     const onVis = () => setTabHidden(document.hidden);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPromptBuilding(null);
+        setDialogue(null);
+      }
+    };
     document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   useEffect(() => {
@@ -295,8 +306,14 @@ export function ExploreWorld({
     zoomAt(vw / 2, vh / 2, scaleRef.current * factor);
   };
 
-  const enterBuilding = (spot: StreetHotspot) => {
+  const openBuildingPrompt = (spot: StreetHotspot) => {
     if (movedDistRef.current > 8) return;
+    setDialogue(null);
+    setPromptBuilding(spot);
+  };
+
+  const enterBuilding = (spot: StreetHotspot) => {
+    setPromptBuilding(null);
     setDialogue(null);
     setInsideBuilding(spot);
   };
@@ -484,7 +501,7 @@ export function ExploreWorld({
                   decoding="async"
                   onPointerEnter={() => setHoveredId(spot.id)}
                   onPointerLeave={() => setHoveredId(null)}
-                  onClick={() => enterBuilding(spot)}
+                  onClick={() => openBuildingPrompt(spot)}
                 />
 
                 <button
@@ -495,12 +512,12 @@ export function ExploreWorld({
                     top: `${spot.pinY}%`,
                     pointerEvents: 'auto',
                   }}
-                  aria-label={`Enter ${spot.label}`}
+                  aria-label={`Inspect ${spot.label}`}
                   onPointerEnter={() => setHoveredId(spot.id)}
                   onFocus={() => setHoveredId(spot.id)}
                   onPointerLeave={() => setHoveredId(null)}
                   onBlur={() => setHoveredId(null)}
-                  onClick={() => enterBuilding(spot)}
+                  onClick={() => openBuildingPrompt(spot)}
                 >
                   <span className="hotspot-ring" aria-hidden="true" />
                   <span className="hotspot-core" aria-hidden="true" />
@@ -535,6 +552,65 @@ export function ExploreWorld({
           ))}
         </div>
       </div>
+
+      {promptBuilding && (
+        <div
+          className="building-prompt-backdrop"
+          role="presentation"
+          onClick={() => setPromptBuilding(null)}
+        >
+          <div
+            className="building-prompt-card glass-pill"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="building-prompt-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="showcase-close building-prompt-close"
+              aria-label="Close preview"
+              onClick={() => setPromptBuilding(null)}
+            >
+              <X size={15} />
+            </button>
+
+            <div className="building-prompt-thumb">
+              <img
+                src={promptBuilding.spriteSrc}
+                alt={promptBuilding.label}
+                width={120}
+                height={120}
+              />
+            </div>
+
+            <div className="building-prompt-body">
+              <span className="building-prompt-tag">{promptBuilding.tag}</span>
+              <h3 id="building-prompt-title" className="building-prompt-title">
+                {promptBuilding.label}
+              </h3>
+              <p className="building-prompt-sub">{promptBuilding.subtitle}</p>
+              <p className="building-prompt-desc">{promptBuilding.detail}</p>
+              <div className="building-prompt-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary building-prompt-enter"
+                  onClick={() => enterBuilding(promptBuilding)}
+                >
+                  <span>Go Inside</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary-light"
+                  onClick={() => setPromptBuilding(null)}
+                >
+                  <span>Keep Exploring</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {dialogue && (
         <div className="world-dialogue-toast" role="status" aria-live="polite">
