@@ -31,7 +31,6 @@ html[data-time='night'] .folio-cultural-bg {
   will-change: transform;
 }
 
-/* Subtle diagonal heritage jali diamond screen across the paper background */
 .folio-jali-grid {
   position: absolute;
   inset: 0;
@@ -98,7 +97,6 @@ html[data-time='night'] .folio-lotus-bottom {
   right: 8px;
 }
 
-/* Main content sits beneath fixed header with generous breathing room */
 .folio-main {
   position: relative;
   z-index: 2;
@@ -107,7 +105,6 @@ html[data-time='night'] .folio-lotus-bottom {
   padding: 84px var(--space-4) 0;
 }
 
-/* Fixed Editorial Glass Header — Always clickable above all sections */
 .folio-header {
   position: fixed;
   top: 0;
@@ -124,7 +121,6 @@ html[data-time='night'] .folio-lotus-bottom {
     background-color 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Subtle top & bottom viewport fade masks for editorial reading focus */
 .folio-edge-fade {
   position: fixed;
   left: 0;
@@ -160,13 +156,11 @@ html[data-time='night'] .folio-lotus-bottom {
   opacity: 0.82;
 }
 
-/* Stretchy tactile click press on header buttons */
 .folio-header .hud-btn:active {
   transform: scale(0.92, 1.05);
   transition-duration: 120ms;
 }
 
-/* Scroll-focus reveal base on sections */
 .folio-section {
   will-change: transform, opacity;
   transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -230,7 +224,6 @@ html[data-time='night'] .folio-lotus-bottom {
     transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Smooth fluid collapse to icon buttons without abrupt width jump */
 .folio-header.is-scrolled .hud-btn {
   padding: 0 10px;
   gap: 0;
@@ -242,7 +235,6 @@ html[data-time='night'] .folio-lotus-bottom {
   transform: translate3d(-6px, 0, 0);
 }
 
-/* TimeOfDayToggle compact dropdown (expands smoothly downward below icon) */
 .time-toggle-host {
   position: relative;
   display: inline-flex;
@@ -338,8 +330,9 @@ html[data-time='night'] .time-dropdown-item.is-active {
 .folio-nav-links {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
+  justify-content: safe center;
+  gap: clamp(10px, 1.4vw, var(--space-4));
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 4px 2px;
@@ -386,7 +379,6 @@ html[data-time='night'] .time-dropdown-item.is-active {
   transform: scaleX(1);
 }
 
-/* Crisp Reading Progress Hairline along bottom edge of header */
 .folio-scroll-progress {
   position: absolute;
   left: 0;
@@ -400,14 +392,12 @@ html[data-time='night'] .time-dropdown-item.is-active {
   will-change: transform;
 }
 
-/* Main Content Container */
 .folio-main {
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 var(--space-4);
 }
 
-/* Hero Block */
 .folio-hero {
   padding: var(--space-8) 0 var(--space-7);
   display: grid;
@@ -487,7 +477,6 @@ html[data-time='night'] .time-dropdown-item.is-active {
   color: var(--paper);
 }
 
-/* Generic Section Rhythm */
 .folio-section {
   padding: var(--space-7) 0;
   border-bottom: 1px solid var(--rule-paper);
@@ -534,7 +523,6 @@ html[data-time='night'] .time-dropdown-item.is-active {
   margin: 0;
 }
 
-/* Compact 2-Column Ledger Grid for Clubs & Achievements */
 .folio-compact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -586,7 +574,6 @@ html[data-time='night'] .folio-compact-grid {
   border-top-color: rgba(213, 183, 120, 0.45);
 }
 
-/* Education — Open Archival Ledger Rows (no heavy boxes) */
 .folio-edu-list {
   display: flex;
   flex-direction: column;
@@ -659,7 +646,6 @@ html[data-time='night'] .folio-badge-placeholder {
   color: var(--gold);
 }
 
-/* Category-aware fluid gear/ESP32/CAD constellation strictly behind #projects */
 .folio-projects-section {
   position: relative;
   overflow: hidden;
@@ -686,7 +672,6 @@ html[data-time='night'] .project-constellation-canvas {
   filter: brightness(1.45);
 }
 
-/* Project Filter Pills & Editorial Cards */
 .folio-filter-row {
   display: flex;
   flex-wrap: wrap;
@@ -804,7 +789,6 @@ html[data-time='night'] .folio-tech-chip {
   gap: var(--space-2);
 }
 
-/* Skills — Open Editorial Columns with thin top accent rules */
 .folio-skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -850,7 +834,6 @@ html[data-time='night'] .folio-tech-chip {
   line-height: 1.7;
 }
 
-/* Resume Sheet Banner */
 .folio-resume-card {
   padding: var(--space-6);
   border-radius: 12px;
@@ -877,7 +860,6 @@ html[data-time='night'] .folio-tech-chip {
   color: var(--ink-on-dark-muted);
 }
 
-/* Contact Grid & Accessible Form */
 .folio-contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -891,7 +873,6 @@ html[data-time='night'] .folio-tech-chip {
   margin-top: var(--space-4);
 }
 
-/* Vintage Stamped Ticket Rows for Social Links — Tactile Sweep & Icon Glide */
 .folio-social-item {
   position: relative;
   overflow: hidden;
@@ -1121,7 +1102,6 @@ html[data-time='night'] .folio-tech-chip {
   font-size: 1rem;
 }
 
-/* Highlight pulse when visitor clicks "Contact Me" */
 .folio-form.is-highlighted {
   border-color: var(--accent);
   box-shadow:
@@ -1151,7 +1131,6 @@ html[data-time='night'] .folio-tech-chip {
   z-index: 0;
 }
 
-/* Expandable Freelance Profiles Drawer inside #contact */
 .folio-expand-card {
   margin-top: var(--space-2);
   border-radius: 6px;
@@ -1211,7 +1190,6 @@ html[data-time='night'] .folio-tech-chip {
   padding: 0 var(--space-3) var(--space-3);
 }
 
-/* Sequential warm glow across social links when #contact enters view */
 .folio-social-item.is-glowing {
   animation: socialWarmGlow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -1244,7 +1222,6 @@ html[data-time='night'] .folio-tech-chip {
   }
 }
 
-/* Compact Archival Location Mini-Map Card (opens Google Maps) */
 .folio-map-card {
   display: flex;
   flex-direction: column;
@@ -1423,7 +1400,6 @@ html[data-time='night'] .folio-tech-chip {
   }
 }
 
-/* Responsive */
 @media (max-width: 860px) {
   .folio-hero,
   .folio-contact-grid {
@@ -1435,7 +1411,6 @@ html[data-time='night'] .folio-tech-chip {
   }
 }
 
-/* Keep subtle blur translucency strictly on physical Project & Form surfaces */
 .folio-project-card,
 .folio-form {
   background: rgba(250, 246, 238, 0.88);

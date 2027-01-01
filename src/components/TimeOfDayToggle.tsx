@@ -40,7 +40,6 @@ export function TimeOfDayToggle({
     }
   }, [value, compact]);
 
-  // Close dropdown cleanly when switching back to expanded mode or clicking outside
   useEffect(() => {
     if (!compact) {
       setOpen(false);

@@ -13,7 +13,6 @@
   transition: background-color var(--dur-wipe) var(--ease-enter);
 }
 
-/* Subtle top utility row above the postcard on mobile, floating cleanly on desktop */
 .entry-topbar {
   width: 100%;
   max-width: 1200px;
@@ -45,7 +44,6 @@
   box-shadow: 0 0 0 3px rgba(182, 92, 61, 0.16);
 }
 
-/* Outer Archival Ticket / Postcard Shell */
 .postcard-shell {
   position: relative;
   width: 100%;
@@ -58,7 +56,6 @@
   will-change: transform, opacity;
 }
 
-/* Left Panel — Deep Forest Green Editorial Ticket Stub */
 .ticket-stub {
   position: relative;
   background-color: var(--surface-panel);
@@ -214,7 +211,6 @@
   flex-shrink: 0;
 }
 
-/* Perforated Vertical Tear Seam */
 .perforation-seam {
   position: relative;
   display: flex;
@@ -265,7 +261,6 @@
   transition: background-color var(--dur-wipe) var(--ease-enter);
 }
 
-/* Right Panel — Illustrated Postcard Face */
 .postcard-face {
   position: relative;
   background-color: var(--surface-postcard);
@@ -307,7 +302,6 @@
   font-variant-numeric: slashed-zero tabular-nums;
 }
 
-/* Postcard Illustration Window — matches native 1408x768 art ratio so polygon cutouts stay pixel-locked */
 .postcard-window {
   position: relative;
   z-index: 2;
@@ -344,7 +338,6 @@
   transition: background-color var(--dur-wipe) var(--ease-enter);
 }
 
-/* Ambient Sunlit / Lantern Light Drift */
 .postcard-light-drift {
   position: absolute;
   inset: -20%;
@@ -369,7 +362,6 @@
   }
 }
 
-/* Subtle interactive corner label inside the window */
 .postcard-window-badge {
   position: absolute;
   left: var(--space-3);
@@ -391,7 +383,6 @@
   border: 1px solid rgba(213, 183, 120, 0.35);
 }
 
-/* Postcard Caption Row */
 .postcard-caption-row {
   position: relative;
   z-index: 2;
@@ -413,7 +404,6 @@
   text-transform: uppercase;
 }
 
-/* Circular Vintage Railway Stamp */
 .railway-stamp {
   position: absolute;
   right: 22px;
@@ -433,7 +423,6 @@ html[data-time='night'] .railway-stamp {
   opacity: 0.85;
 }
 
-/* Interactive Street Hotspot Layer (sits inside moving postcard art wrapper) */
 .postcard-pan-layer {
   position: absolute;
   inset: -6%;
@@ -458,7 +447,6 @@ html[data-time='night'] .railway-stamp {
   filter: var(--scene-filter) brightness(0.76) saturate(0.78);
 }
 
-/* True Separate Transparent 2.5D Sprite Layers */
 .sprite-entity {
   position: absolute;
   pointer-events: none;
@@ -481,12 +469,10 @@ html[data-time='night'] .railway-stamp {
   transition: filter 360ms var(--ease-enter);
 }
 
-/* Dim non-hovered sprites softly when one landmark is focused */
 .postcard-pan-layer.has-active .sprite-entity:not(.is-active) .sprite-entity-img {
   filter: var(--scene-filter) brightness(0.72) saturate(0.72) drop-shadow(0 6px 10px rgba(23, 43, 40, 0.22));
 }
 
-/* Crisp Silhouette Lift + Cream/Gold Ink Rim following true PNG alpha! */
 .sprite-entity.is-active {
   transform: translate3d(0, -10px, 0) scale(1.045);
   z-index: 12 !important;
@@ -577,7 +563,6 @@ html[data-time='night'] .railway-stamp {
   }
 }
 
-/* Floating Editorial Hotspot Card inside Postcard Window */
 .hotspot-card {
   position: absolute;
   left: var(--space-3);
@@ -638,7 +623,6 @@ html[data-time='night'] .railway-stamp {
   color: rgba(246, 241, 231, 0.82);
 }
 
-/* Time-of-Day Toggle Styling with Sliding Thumb */
 .time-toggle {
   position: relative;
   color: var(--ink-primary);
@@ -708,7 +692,6 @@ html[data-time='night'] .time-toggle-thumb {
   color: var(--paper);
 }
 
-/* Bottom subtle note */
 .entry-footnote {
   width: 100%;
   max-width: 1200px;
@@ -722,7 +705,6 @@ html[data-time='night'] .time-toggle-thumb {
   color: var(--ink-secondary);
 }
 
-/* Mode Stub View (after postcard wipe transition) */
 .mode-stub {
   min-height: 100svh;
   display: flex;

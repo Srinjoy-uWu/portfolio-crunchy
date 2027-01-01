@@ -62,12 +62,10 @@ export function EntryPostcard({
     return () => window.clearInterval(id);
   }, []);
 
-  // Always reset exit lock when Postcard mounts
   useEffect(() => {
     exitingRef.current = false;
   }, []);
 
-  // QuickTo handlers for smooth 60fps pointer parallax on the postcard window
   const quickXRef = useRef<gsap.QuickToFunc | null>(null);
   const quickYRef = useRef<gsap.QuickToFunc | null>(null);
   const quickScaleRef = useRef<gsap.QuickToFunc | null>(null);
@@ -95,7 +93,6 @@ export function EntryPostcard({
 
       if (prefersReduced) return;
 
-      // Calm-Soft Editorial Tactile entrance choreography
       const tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
       });
@@ -194,7 +191,6 @@ export function EntryPostcard({
     { scope: rootRef }
   );
 
-  // Subtle 2.5D pointer parallax inside the postcard window
   const handleWindowMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!quickXRef.current || !quickYRef.current || activeHotspot) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -212,7 +208,6 @@ export function EntryPostcard({
     quickScaleRef.current(1);
   };
 
-  // Focus gently toward the hovered building/street sprite
   const focusHotspot = (spot: StreetHotspot) => {
     setActiveHotspot(spot);
     if (!quickXRef.current || !quickYRef.current || !quickScaleRef.current) return;
@@ -233,7 +228,6 @@ export function EntryPostcard({
     quickScaleRef.current(1);
   };
 
-  // Subtle magnetic pull on main action buttons
   const handleBtnMove = (e: PointerEvent<HTMLButtonElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -258,7 +252,6 @@ export function EntryPostcard({
     });
   };
 
-  // Physical ticket-tear nudge + exit before parent wipe curtain reveals next mode
   const handleChooseMode = contextSafe(
     (mode: Exclude<AppMode, 'entry'>, district?: DistrictId) => {
       if (exitingRef.current) {
@@ -320,7 +313,6 @@ export function EntryPostcard({
 
   return (
     <div ref={rootRef} className="entry-stage">
-      {/* Subtle Top Utility Row */}
       <header className="entry-topbar">
         <span className="entry-route-tag">
           <span className="entry-route-dot" aria-hidden="true" />
@@ -332,13 +324,11 @@ export function EntryPostcard({
         </div>
       </header>
 
-      {/* Main Vintage Railway Ticket / Postcard */}
       <main
         ref={shellRef}
         className="postcard-shell"
         aria-label="Choose how to enter Portfolio"
       >
-        {/* Left Deep-Green Ticket Stub */}
         <section ref={stubRef} className="ticket-stub panel-dark">
           <div className="ticket-stub-frame" aria-hidden="true" />
 
@@ -412,7 +402,6 @@ export function EntryPostcard({
           </footer>
         </section>
 
-        {/* Perforated Tear Seam */}
         <div className="perforation-seam" aria-hidden="true">
           <span className="perf-notch perf-notch-top" />
           <div className="perf-dots">
@@ -423,7 +412,6 @@ export function EntryPostcard({
           <span className="perf-notch perf-notch-bottom" />
         </div>
 
-        {/* Right Illustrated Postcard Face */}
         <section ref={faceRef} className="postcard-face">
           <div className="postcard-face-frame" aria-hidden="true" />
 
@@ -459,7 +447,6 @@ export function EntryPostcard({
               ref={panLayerRef}
               className={`postcard-pan-layer ${activeHotspot ? 'has-active' : ''}`}
             >
-              {/* Clean Street Base Plate (brick intersection, alpana corner & tram tracks) */}
               <img
                 className="postcard-art postcard-art-base"
                 src="/assets/worlds/street-base.jpg"
@@ -469,7 +456,6 @@ export function EntryPostcard({
                 decoding="async"
               />
 
-              {/* Independent Transparent 2.5D Building & Tram Cutout Layers */}
               {mainStreetHotspots.map((spot) => {
                 const isActive = activeHotspot?.id === spot.id;
                 return (
@@ -498,7 +484,6 @@ export function EntryPostcard({
                       }}
                     />
 
-                    {/* Synced Brass Pin (keyboard & tap accessible) */}
                     <button
                       type="button"
                       className={`hotspot-pin ${isActive ? 'is-active' : ''}`}
@@ -528,7 +513,6 @@ export function EntryPostcard({
             <div className="postcard-tint" aria-hidden="true" />
             <div className="postcard-light-drift" aria-hidden="true" />
 
-            {/* Dynamic Editorial Hotspot Tooltip Card */}
             <div
               className={`hotspot-card ${activeHotspot ? 'is-visible' : ''}`}
               aria-live="polite"

@@ -31,7 +31,6 @@ export function BuildingInterior({
       className="interior-scene"
       style={{ '--interior-accent': landmark.accentHex } as React.CSSProperties}
     >
-      {/* Top Archival Navigation Bar */}
       <header className="interior-topbar">
         <div className="world-hud-group">
           <button type="button" className="hud-btn" onClick={onExitToStreet}>
@@ -47,7 +46,6 @@ export function BuildingInterior({
         <TimeOfDayToggle value={timeOfDay} onChange={onTimeChange} />
       </header>
 
-      {/* Architectural Room Backdrop */}
       <main className="interior-hall">
         <div className="interior-arch-banner">
           <div className="interior-arch-text">
@@ -79,7 +77,6 @@ export function BuildingInterior({
             </div>
           </div>
 
-          {/* Crisp transparent building facade framed as the interior doorway centerpiece */}
           <div className="interior-sprite-frame">
             <img
               src={landmark.spriteSrc}
@@ -90,7 +87,6 @@ export function BuildingInterior({
           </div>
         </div>
 
-        {/* Distinct IIIT Bhagalpur campus architecture ribbon */}
         {isIIIT && (
           <div className="iiit-ribbon">
             <span className="iiit-ribbon-badge">IIIT BHAGALPUR</span>
@@ -101,7 +97,6 @@ export function BuildingInterior({
           </div>
         )}
 
-        {/* Interactive Interior Stations / Aisles / Rooms */}
         {isBazaar ? (
           <section className="interior-shelves" aria-label="Bazaar project shelves">
             <h2 className="interior-section-heading">Supermarket Shelves — Projects</h2>
@@ -146,7 +141,6 @@ export function BuildingInterior({
         )}
       </main>
 
-      {/* Lazy-Loaded 3D Showcase modal inside the building */}
       {inspectProjectId && (
         <Suspense
           fallback={

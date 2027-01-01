@@ -20,7 +20,6 @@ export function App() {
   const [musicTrack, setMusicTrack] = useState<MusicTrackId>('chai');
   const audioUnlockedRef = useRef(false);
 
-  // Start light calm Indian-inspired music automatically on the first user gesture
   // (browsers block audio before interaction, so this unlocks cleanly with zero errors)
   useEffect(() => {
     const unlock = () => {
@@ -43,7 +42,6 @@ export function App() {
   const appRef = useRef<HTMLDivElement | null>(null);
   const transitioningRef = useRef(false);
 
-  // Sync time-of-day mood token onto <html>
   useEffect(() => {
     document.documentElement.dataset.time = timeOfDay;
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -59,7 +57,6 @@ export function App() {
     }
   }, [timeOfDay]);
 
-  // Global keyboard shortcuts: 1=Day, 2=Dusk, 3=Night (ignores typing in inputs)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -74,7 +71,6 @@ export function App() {
 
   useGSAP({ scope: appRef });
 
-  // Bulletproof directional clip-path wipe — never deadlocks on HMR or rapid clicks
   const navigateWithWipe = (next: AppMode, district?: DistrictId) => {
     if (next === mode && district === selectedDistrict) return;
     trackEvent('mode_switch', district ? `${next}:${district}` : next);
@@ -92,7 +88,6 @@ export function App() {
       return;
     }
 
-    // Cancel any in-flight wipe cleanly instead of ignoring clicks
     gsap.killTweensOf(curtain);
     transitioningRef.current = true;
 
@@ -139,13 +134,10 @@ export function App() {
 
   return (
     <div ref={appRef}>
-      {/* Custom interactive pencil cursor + fading sketch layer (desktop only) */}
       <PencilCursor />
 
-      {/* Ambient paper grain overlay */}
       <div className="paper-grain" aria-hidden="true" />
 
-      {/* Directional wipe transition curtain */}
       <div ref={curtainRef} className="wipe-curtain" aria-hidden="true">
         <div className="wipe-curtain-gold" />
       </div>

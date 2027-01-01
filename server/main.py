@@ -164,10 +164,13 @@ async def send_email_notification(payload: ContactPayload) -> None:
         logger.warning("Optional email notification skipped: %s", type(exc).__name__)
 
 
+def client_ip(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
 @app.post("/api/contact")
 async def create_contact(payload: ContactPayload, request: Request) -> dict[str, object]:
-    client_ip = request.client.host if request.client else "unknown"
-    check_rate_limit(f"contact:{client_ip}", max_requests=5, window_sec=600)
+    check_rate_limit(f"contact:{client_ip(request)}", max_requests=5, window_sec=600)
 
     # Honeypot check — pretend success for bots without storing or emailing
     if payload.website:
@@ -206,8 +209,7 @@ async def create_contact(payload: ContactPayload, request: Request) -> dict[str,
 
 @app.post("/api/events")
 def log_event(payload: EventPayload, request: Request) -> dict[str, object]:
-    client_ip = request.client.host if request.client else "unknown"
-    check_rate_limit(f"events:{client_ip}", max_requests=60, window_sec=60)
+    check_rate_limit(f"events:{client_ip(request)}", max_requests=60, window_sec=60)
 
     if not DATABASE_URL:
         return {"ok": True, "stored": False}

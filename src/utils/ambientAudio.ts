@@ -45,7 +45,6 @@ class AmbientAudioEngine {
     let lastOut = 0;
     for (let i = 0; i < bufferSize; i++) {
       const white = Math.random() * 2 - 1;
-      // Soft brownian noise for warm natural breeze/rain hush
       data[i] = (lastOut + 0.025 * white) / 1.025;
       lastOut = data[i];
       data[i] *= 2.8;
@@ -87,7 +86,6 @@ class AmbientAudioEngine {
     this.clearActive();
 
     if (next === 'chai') {
-      // Warm tanpura-inspired drone (C3 + G3 + C4)
       const freqs = [130.81, 196.0, 261.63];
       freqs.forEach((f, idx) => {
         const osc = ctx.createOscillator();
@@ -105,12 +103,10 @@ class AmbientAudioEngine {
         this.activeNodes.push(osc, filter, gain);
       });
 
-      // Soft Yaman/Bhupali-inspired pentatonic plucked melody (Sa Re Ga Pa Dha Sa')
       const scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
       let lastIdx = 0;
       const playPluck = () => {
         if (this.track !== 'chai') return;
-        // Prefer gentle stepwise motion so it feels musical rather than random
         const step = Math.random() < 0.5 ? -1 : 1;
         lastIdx = Math.max(0, Math.min(scale.length - 1, lastIdx + step));
         const note = scale[lastIdx];
@@ -146,11 +142,9 @@ class AmbientAudioEngine {
         o.stop(ctx.currentTime + 3.2);
         overtone.stop(ctx.currentTime + 3.2);
       };
-      // Play an opening gentle note immediately as the drone warms up
       window.setTimeout(playPluck, 420);
       this.chimeTimer = window.setInterval(playPluck, 2400);
     } else if (next === 'river') {
-      // Gentle riverfront breeze waves
       const noise = this.createSoftNoise(ctx);
       const filter = ctx.createBiquadFilter();
       const lfo = ctx.createOscillator();
@@ -174,7 +168,6 @@ class AmbientAudioEngine {
       lfo.start();
       this.activeNodes.push(noise, filter, lfo, lfoGain, gain);
 
-      // Soft dusk fifth drone (A2 + E3)
       [110.0, 164.81].forEach((f) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
@@ -187,7 +180,6 @@ class AmbientAudioEngine {
         this.activeNodes.push(osc, g);
       });
     } else if (next === 'night') {
-      // Calm gentle evening rain hush
       const noise = this.createSoftNoise(ctx);
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
@@ -200,7 +192,6 @@ class AmbientAudioEngine {
       noise.start();
       this.activeNodes.push(noise, filter, gain);
 
-      // Sparse mellow night bell tones
       const scale = [220.0, 261.63, 329.63, 392.0];
       this.chimeTimer = window.setInterval(() => {
         if (this.track !== 'night') return;

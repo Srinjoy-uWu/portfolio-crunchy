@@ -36,7 +36,6 @@ export function PencilCursor() {
   const breakTimerRef = useRef<number | null>(null);
   const nextStampIdRef = useRef(1);
 
-  // Step 1: Detect desktop fine-pointer only (never shows on mobile/touch)
   useEffect(() => {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,7 +49,6 @@ export function PencilCursor() {
     };
   }, []);
 
-  // Step 2: Attach drawing canvas + pointer listeners once mounted
   useEffect(() => {
     if (!enabled) {
       document.body.classList.remove('has-custom-cursor');
@@ -151,7 +149,6 @@ export function PencilCursor() {
           e.clientX - downPosRef.current.x,
           e.clientY - downPosRef.current.y
         );
-        // Short click leaves a quick vanishing dot + tiny playful inked dog silhouette
         if (dist < 6) {
           spawnStamp(e.clientX, e.clientY, 'dot', 480);
           spawnStamp(e.clientX + 10, e.clientY - 12, 'dog', 620);
@@ -164,7 +161,6 @@ export function PencilCursor() {
 
     const onContextMenu = (e: MouseEvent) => {
       // Never block the normal browser right-click menu!
-      // Snap the pencil tip briefly + drop a fading graphite chip smudge as visual feedback only.
       setBroken(true);
       if (breakTimerRef.current) window.clearTimeout(breakTimerRef.current);
       breakTimerRef.current = window.setTimeout(() => {
@@ -191,7 +187,6 @@ export function PencilCursor() {
       activeStrokeRef.current = null;
     };
 
-    // Animation loop to draw & gently fade all temporary graphite marks
     let rafId = 0;
     const render = (now: number) => {
       rafId = requestAnimationFrame(render);
@@ -203,7 +198,6 @@ export function PencilCursor() {
         if (age >= s.lifeMs) return false;
 
         const t = age / s.lifeMs;
-        // Stay crisp for first 40%, then gently fade to 0
         const alpha = t < 0.4 ? 0.78 : 0.78 * (1 - (t - 0.4) / 0.6);
 
         if (s.points.length >= 2) {
@@ -249,10 +243,8 @@ export function PencilCursor() {
 
   return (
     <>
-      {/* Full-viewport temporary graphite sketch canvas */}
       <canvas ref={canvasRef} className="pencil-canvas" aria-hidden="true" />
 
-      {/* Quick vanishing stamps (dot, tiny inked dog, broken tip chip) */}
       {stamps.map((s) => (
         <span
           key={s.id}
@@ -263,7 +255,6 @@ export function PencilCursor() {
           {s.kind === 'dot' && <span className="stamp-dot-inner" />}
           {s.kind === 'dog' && (
             <svg width="24" height="20" viewBox="0 0 28 22" fill="none">
-              {/* Minimal vintage hand-inked little dog doodle */}
               <path
                 d="M4 15 C4 10, 9 8, 15 9 L20 6 L22 4 L23 7 L26 8 L25 11 L21 12 L20 18 L18 18 L18 14 L10 14 L9 18 L7 18 L7 15 Z"
                 fill="#A44E36"
@@ -285,7 +276,6 @@ export function PencilCursor() {
         </span>
       ))}
 
-      {/* Custom Hexagonal Terracotta & Cedar Pencil Cursor */}
       <div
         ref={cursorRef}
         className={`pencil-cursor ${hovering ? 'is-hover' : ''} ${pressing ? 'is-press' : ''} ${broken ? 'is-broken' : ''}`}
@@ -293,7 +283,6 @@ export function PencilCursor() {
         aria-hidden="true"
       >
         <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-          {/* Sharpened wood cone */}
           <path
             d={broken ? 'M4.5 4.5 L11.5 7 L7 11.5 Z' : 'M1.5 1.5 L11.5 7 L7 11.5 Z'}
             fill="#EAD9BC"
@@ -301,7 +290,6 @@ export function PencilCursor() {
             strokeWidth="1.1"
             strokeLinejoin="round"
           />
-          {/* Graphite lead tip (snaps off briefly on right-click!) */}
           {!broken && <path d="M1.5 1.5 L5.2 3.6 L3.6 5.2 Z" fill="#283E48" />}
           {broken && (
             <path
@@ -311,7 +299,6 @@ export function PencilCursor() {
               strokeWidth="0.6"
             />
           )}
-          {/* Hexagonal terracotta pencil body */}
           <path
             d="M11.5 7 L28.5 24 L24 28.5 L7 11.5 Z"
             fill="#B65C3D"
@@ -319,7 +306,6 @@ export function PencilCursor() {
             strokeWidth="1.15"
             strokeLinejoin="round"
           />
-          {/* Highlight wood bevel line */}
           <line
             x1="10.2"
             y1="9.2"
@@ -329,14 +315,12 @@ export function PencilCursor() {
             strokeWidth="1.3"
             opacity="0.72"
           />
-          {/* Brass ferrule */}
           <path
             d="M28.5 24 L31.2 26.7 L26.7 31.2 L24 28.5 Z"
             fill="#D5B778"
             stroke="#2A211B"
             strokeWidth="1.1"
           />
-          {/* Cream eraser end */}
           <path
             d="M31.2 26.7 L33.4 28.9 C34.2 29.7 34.2 31 33.4 31.8 L31.8 33.4 C31 34.2 29.7 34.2 28.9 33.4 L26.7 31.2 Z"
             fill="#EAD9BC"

@@ -1,26 +1,22 @@
 :root {
-  /* World Primary Palette */
   --terracotta: #A44E36;
   --mustard: #D6A34C;
   --cream: #EAD9BC;
   --forest: #365B49;
   --indigo: #283E48;
 
-  /* Shantiniketan District Palette */
   --red-earth: #9E4935;
   --clay: #B98259;
   --sand: #D8C39B;
   --sage: #798B62;
   --wood: #514334;
 
-  /* Conventional Portfolio Palette */
   --deep-green: #172B28;
   --paper: #F6F1E7;
   --accent: #B65C3D;
   --accent-hover: #9E4935;
   --gold: #D5B778;
 
-  /* Single Warm-Stone Grey Scale (one undertone) */
   --stone-950: #1C1B18;
   --stone-800: #3A3832;
   --stone-600: #5E5B52;
@@ -28,7 +24,6 @@
   --stone-200: #D7D1C5;
   --stone-100: #EAE5DA;
 
-  /* Semantic Surface Tokens (Daylight Default) */
   --surface-canvas: var(--paper);
   --surface-panel: var(--deep-green);
   --surface-postcard: #FAF6EE;
@@ -41,7 +36,6 @@
   --rule-gold: rgba(213, 183, 120, 0.62);
   --rule-paper: var(--stone-200);
 
-  /* Colored Shadows (tinted toward Deep Green / Terracotta, never flat black) */
   --shadow-ticket:
     0 24px 60px -24px rgba(23, 43, 40, 0.24),
     0 8px 22px -12px rgba(164, 78, 54, 0.14);
@@ -54,18 +48,15 @@
   --shadow-glass:
     0 8px 24px -10px rgba(23, 43, 40, 0.22);
 
-  /* Time-of-Day Image Grading & Ambient Tint */
   --scene-filter: saturate(1.02) contrast(1.01) brightness(1);
   --scene-overlay: rgba(234, 217, 188, 0.04);
   --scene-glow: rgba(214, 163, 76, 0.16);
   --page-ambient-vignette: rgba(213, 183, 120, 0.09);
 
-  /* Typography */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 / 48 / 64) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -75,7 +66,6 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Motion Language — Calm-Soft Editorial Tactile */
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-tactile: cubic-bezier(0.34, 1.32, 0.64, 1);
@@ -84,11 +74,9 @@
   --dur-panel: 420ms;
   --dur-wipe: 720ms;
 
-  /* Native control palette */
   accent-color: var(--accent);
 }
 
-/* Dusk Mode — warm golden-indigo transition (Riverfront mood) */
 html[data-time='dusk'] {
   --surface-canvas: #EFE5D5;
   --surface-postcard: #F2E7D6;
@@ -100,7 +88,6 @@ html[data-time='dusk'] {
   --page-ambient-vignette: rgba(164, 78, 54, 0.12);
 }
 
-/* Night Mode — deep indigo lantern atmosphere */
 html[data-time='night'] {
   --surface-canvas: #162226;
   --surface-postcard: #1C2B30;

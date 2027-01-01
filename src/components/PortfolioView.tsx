@@ -79,19 +79,17 @@ export function PortfolioView({
   const [activeSection, setActiveSection] = useState<string>('about');
   const [scrolled, setScrolled] = useState(false);
   const [isNarrow, setIsNarrow] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth <= 420 : false
+    typeof window !== 'undefined' ? window.innerWidth <= 1080 : false
   );
 
-  // Track narrow phone width so the header never clips Day/Dusk/Night at 320px
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 420px)');
+    const mq = window.matchMedia('(max-width: 1080px)');
     const sync = () => setIsNarrow(mq.matches);
     sync();
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Track scroll depth to collapse Postcard / Explore World to crisp icons
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 90);
     onScroll();
@@ -99,7 +97,6 @@ export function PortfolioView({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scroll-spy for crisp active underline + focus dimming of off-center sections
   useEffect(() => {
     const sections = NAV_SECTIONS.map(({ id }) => document.getElementById(id)).filter(
       Boolean
@@ -125,7 +122,6 @@ export function PortfolioView({
     return () => observer.disconnect();
   }, []);
 
-  // Choreographed GSAP entrance + reading progress hairline + parallax cultural motifs
   useGSAP(
     () => {
       const prefersReduced = window.matchMedia(
@@ -209,7 +205,6 @@ export function PortfolioView({
     { scope: pageRef }
   );
 
-  // Accessible Contact Form state (client validation — ready for serverless email endpoint)
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -223,7 +218,6 @@ export function PortfolioView({
   const [profilesOpen, setProfilesOpen] = useState(false);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Trigger staggered warm glow on GitHub / LinkedIn / Email when #contact enters view
   useEffect(() => {
     const el = document.getElementById('contact');
     if (!el) return;
@@ -301,14 +295,12 @@ export function PortfolioView({
 
   return (
     <div ref={pageRef} className="folio-page">
-      {/* Editorial Parallax Cultural Print Backdrop (Portfolio Page Only) */}
       <div className="folio-cultural-bg" aria-hidden="true">
         <div className="folio-jali-grid" />
         <div className="folio-motif-border-left" />
         <div className="folio-motif-border-right" />
 
         <div ref={motifSlowRef} className="folio-motif-layer">
-          {/* Bengal Terracotta Scalloped Heritage Arch Engraving */}
           <svg
             className="folio-arch-watermark folio-arch-top-right"
             viewBox="0 0 320 420"
@@ -344,7 +336,6 @@ export function PortfolioView({
         </div>
 
         <div ref={motifFastRef} className="folio-motif-layer">
-          {/* Heritage Jali Arch Window Frame */}
           <svg
             className="folio-arch-watermark folio-arch-mid-left"
             viewBox="0 0 300 380"
@@ -372,7 +363,6 @@ export function PortfolioView({
             )}
           </svg>
 
-          {/* Subtle Archival Lotus Seal Engraving */}
           <svg
             className="folio-arch-watermark folio-lotus-bottom"
             viewBox="0 0 280 220"
@@ -409,14 +399,12 @@ export function PortfolioView({
         </div>
       </div>
 
-      {/* Subtle top & bottom viewport fade masks — top fade appears ONLY after scrolling */}
       <div
         className={`folio-edge-fade folio-edge-fade-top ${scrolled ? 'is-visible' : ''}`}
         aria-hidden="true"
       />
       <div className="folio-edge-fade folio-edge-fade-bottom" aria-hidden="true" />
 
-      {/* Fixed Reactive Glass Editorial Header — Collapses action buttons smoothly on scroll */}
       <header className={`folio-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="folio-header-inner">
           <div className="folio-brand-row">
@@ -467,7 +455,6 @@ export function PortfolioView({
       </header>
 
       <main className="folio-main">
-        {/* 00 — Editorial Hero */}
         <section className="folio-hero" aria-label="Introduction">
           <div>
             <p className="folio-eyebrow">Editorial Archive · Dual-Mode Portfolio</p>
@@ -508,7 +495,6 @@ export function PortfolioView({
           </aside>
         </section>
 
-        {/* 01 — About */}
         <section id="about" className="folio-section">
           <div className="folio-section-head">
             <div>
@@ -527,7 +513,6 @@ export function PortfolioView({
           <p className="folio-body-copy">{profile.aboutBody}</p>
         </section>
 
-        {/* 02 — Education & Experience */}
         <section id="education" className="folio-section">
           <div className="folio-section-head">
             <div>
@@ -599,7 +584,6 @@ export function PortfolioView({
           </div>
         </section>
 
-        {/* 03 — Projects */}
         <section id="projects" className="folio-section">
           <div className="folio-section-head">
             <div>
@@ -666,7 +650,6 @@ export function PortfolioView({
           </div>
         </section>
 
-        {/* 04 — Skills */}
         <section id="skills" className="folio-section">
           <div className="folio-section-head">
             <div>
@@ -695,7 +678,6 @@ export function PortfolioView({
           </p>
         </section>
 
-        {/* 05 — Resume */}
         <section id="resume" className="folio-section">
           <div className="folio-resume-card">
             <div>
@@ -731,7 +713,6 @@ export function PortfolioView({
           </div>
         </section>
 
-        {/* 06 — Future Aspirations */}
         <section className="folio-section">
           <div className="folio-section-head">
             <div>
@@ -757,9 +738,7 @@ export function PortfolioView({
           </ul>
         </section>
 
-        {/* 07 — Contact */}
         <section id="contact" className="folio-section">
-          {/* Warm animated closing prompt with fluid firefly particles */}
           <div className="folio-contact-invite">
             <InviteParticles />
             <div className="folio-invite-copy">
@@ -827,7 +806,6 @@ export function PortfolioView({
                   </a>
                 ))}
 
-                {/* Expandable Freelance Profiles Accordion */}
                 <div className="folio-expand-card">
                   <button
                     type="button"
@@ -926,7 +904,6 @@ export function PortfolioView({
                 {errors.message && <p className="folio-field-error">{errors.message}</p>}
               </div>
 
-                {/* Invisible honeypot field against automated spam bots */}
                 <input
                   type="text"
                   name="website"

@@ -78,11 +78,9 @@ export function InviteParticles() {
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        // Fluid sine drift
         p.x += p.vx + Math.sin(time + p.phase) * 0.14;
         p.y += p.vy + Math.cos(time * 0.8 + p.phase) * 0.12;
 
-        // Soft pointer flow pull
         if (mouseX > -100) {
           const dx = mouseX - p.x;
           const dy = mouseY - p.y;
@@ -93,13 +91,11 @@ export function InviteParticles() {
           }
         }
 
-        // Seamless wrap around banner edges
         if (p.x < -10) p.x = w + 10;
         if (p.x > w + 10) p.x = -10;
         if (p.y < -10) p.y = h + 10;
         if (p.y > h + 10) p.y = -10;
 
-        // Soft glowing particle dot
         const pulse = 0.72 + Math.sin(time * 2 + p.phase) * 0.28;
         ctx.save();
         ctx.globalAlpha = p.alpha * pulse;
@@ -109,7 +105,6 @@ export function InviteParticles() {
         ctx.fill();
         ctx.restore();
 
-        // Delicate fluid ribbon lines between nearby particles
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const d = Math.hypot(p.x - q.x, p.y - q.y);

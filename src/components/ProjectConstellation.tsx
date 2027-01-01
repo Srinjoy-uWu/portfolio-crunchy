@@ -53,11 +53,8 @@ function drawGear(ctx: CanvasRenderingContext2D, r: number, teeth: number) {
 function drawEsp32Board(ctx: CanvasRenderingContext2D, s: number) {
   const w = s * 1.3;
   const h = s * 1.7;
-  // PCB outline
   ctx.strokeRect(-w / 2, -h / 2, w, h);
-  // RF metal shield can
   ctx.strokeRect(-w * 0.36, -h * 0.24, w * 0.72, h * 0.44);
-  // PCB meander antenna trace at top
   ctx.beginPath();
   ctx.moveTo(-w * 0.28, -h * 0.36);
   ctx.lineTo(-w * 0.28, -h * 0.44);
@@ -66,7 +63,6 @@ function drawEsp32Board(ctx: CanvasRenderingContext2D, s: number) {
   ctx.lineTo(w * 0.28, -h * 0.36);
   ctx.lineTo(w * 0.28, -h * 0.44);
   ctx.stroke();
-  // Header pins along left & right edges
   for (let i = 0; i < 6; i++) {
     const py = -h * 0.3 + i * (h * 0.13);
     ctx.beginPath();
@@ -76,12 +72,10 @@ function drawEsp32Board(ctx: CanvasRenderingContext2D, s: number) {
     ctx.lineTo(w / 2 + 4, py);
     ctx.stroke();
   }
-  // USB port notch at bottom
   ctx.strokeRect(-w * 0.18, h / 2 - 4, w * 0.36, 6);
 }
 
 function drawCadCube(ctx: CanvasRenderingContext2D, r: number) {
-  // Isometric CAD wireframe cube
   const top: [number, number][] = [];
   const bot: [number, number][] = [];
   for (let i = 0; i < 6; i++) {
@@ -206,7 +200,6 @@ export function ProjectConstellation({ filter }: ProjectConstellationProps) {
         if (p.y < -40) p.y = h + 40;
         if (p.y > h + 40) p.y = -40;
 
-        // Orthogonal PCB-style elbow traces linking nearby engineering motifs
         for (let j = i + 1; j < items.length; j++) {
           const q = items[j];
           const d = Math.hypot(p.x - q.x, p.y - q.y);

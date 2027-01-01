@@ -22,13 +22,11 @@ body {
     color var(--dur-panel) var(--ease-enter);
 }
 
-/* Text Selection in Project Palette */
 ::selection {
   background-color: var(--accent);
   color: var(--paper);
 }
 
-/* Accessible Focus Ring — never removed without clear replacement */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -38,7 +36,6 @@ body {
   outline-color: var(--gold);
 }
 
-/* Links (never override button text colors) */
 a:not(.btn) {
   color: var(--accent);
   text-decoration-thickness: 1px;
@@ -53,7 +50,6 @@ a.btn {
   text-decoration: none;
 }
 
-/* Subtle SVG Paper Grain Overlay (non-interactive ambient texture) */
 .paper-grain {
   position: fixed;
   inset: 0;
@@ -69,20 +65,17 @@ html[data-time='night'] .paper-grain {
   mix-blend-mode: overlay;
 }
 
-/* Monospace numeric rules: slashed zero + tabular figures */
 .mono-data {
   font-family: var(--font-mono);
   font-variant-numeric: slashed-zero tabular-nums;
 }
 
-/* Hanging punctuation for quotes */
 blockquote,
 .pull-quote {
   hanging-punctuation: first;
   text-indent: -0.45em;
 }
 
-/* Tactile Buttons — never wrap labels, ink-sweep + spring press */
 .btn {
   position: relative;
   overflow: hidden;
@@ -111,7 +104,6 @@ blockquote,
     color var(--dur-switch) var(--ease-enter);
 }
 
-/* Directional ink-sweep fill layer */
 .btn::before {
   content: '';
   position: absolute;
@@ -121,7 +113,6 @@ blockquote,
   transition: transform 380ms var(--ease-enter);
 }
 
-/* Subtle diagonal paper-sheen glint on hover */
 .btn::after {
   content: '';
   position: absolute;
@@ -227,7 +218,6 @@ a.btn-secondary-light:focus-visible {
   border-color: var(--accent);
 }
 
-/* Reactive Liquid-Glass Pill (cursor-tracking specular highlight) */
 .glass-pill {
   position: relative;
   overflow: hidden;
@@ -265,7 +255,6 @@ a.btn-secondary-light:focus-visible {
   opacity: 1;
 }
 
-/* Icon blur morph helper */
 .icon-morph-wrap {
   position: relative;
   width: 16px;
@@ -294,7 +283,6 @@ a.btn-secondary-light:focus-visible {
   filter: blur(0px);
 }
 
-/* Directional clip-path wipe transition overlay */
 .wipe-curtain {
   position: fixed;
   inset: 0;
@@ -314,7 +302,6 @@ a.btn-secondary-light:focus-visible {
   background: var(--gold);
 }
 
-/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -430,7 +417,6 @@ a.btn-secondary-light:focus-visible {
   cursor: pointer;
 }
 
-/* Shared compact dropdown style so MusicToggle works across all views */
 .time-dropdown {
   position: absolute;
   top: calc(100% + 8px);

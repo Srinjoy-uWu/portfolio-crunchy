@@ -66,8 +66,9 @@ export function ExploreWorld({
     null
   );
   const movedDistRef = useRef(0);
+  const scaleRef = useRef(scale);
+  scaleRef.current = scale;
 
-  // Strict zero-blank-space camera clamp: ensures the map ALWAYS fills the viewport
   const clampCamera = useCallback((x: number, y: number, s: number) => {
     const vp = viewportRef.current;
     const vw = vp?.clientWidth ?? window.innerWidth;
@@ -99,31 +100,43 @@ export function ExploreWorld({
     [clampCamera]
   );
 
-  // Frame initial view cleanly with zero blank edges & keep clamped on window resize
+  const zoomAt = useCallback(
+    (ax: number, ay: number, nextRaw: number) => {
+      const currentScale = scaleRef.current;
+      const ratio = nextRaw / currentScale;
+      setPos((prev) => {
+        const clamped = clampCamera(
+          ax - (ax - prev.x) * ratio,
+          ay - (ay - prev.y) * ratio,
+          nextRaw
+        );
+        scaleRef.current = clamped.scale;
+        setScale(clamped.scale);
+        return { x: clamped.x, y: clamped.y };
+      });
+    },
+    [clampCamera]
+  );
+
   useEffect(() => {
     if (initialDistrict && initialDistrict !== 'main-street') {
       const target = allCityLandmarks.find((l) => l.districtId === initialDistrict);
-      if (target) {
-        focusCameraOn(target, 0.98);
-      } else {
-        focusCameraOn();
-      }
+      focusCameraOn(target, target ? 0.98 : undefined);
     } else {
       focusCameraOn();
     }
     const onResize = () => {
       setPos((prev) => {
-        const c = clampCamera(prev.x, prev.y, scale);
+        const c = clampCamera(prev.x, prev.y, scaleRef.current);
+        scaleRef.current = c.scale;
         setScale(c.scale);
         return { x: c.x, y: c.y };
       });
     };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialDistrict]);
+  }, [initialDistrict, clampCamera, focusCameraOn]);
 
-  // Smooth living street animation loop for NPCs & cruising car in 2.5D mode
   useEffect(() => {
     if (insideBuilding) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -145,12 +158,11 @@ export function ExploreWorld({
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     if (pointersRef.current.size === 2) {
-      // Begin two-finger mobile pinch-to-zoom
       const pts = Array.from(pointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       pinchStartRef.current = {
         dist: Math.max(dist, 1),
-        scale,
+        scale: scaleRef.current,
         midX: (pts[0].x + pts[1].x) / 2,
         midY: (pts[0].y + pts[1].y) / 2,
       };
@@ -169,24 +181,13 @@ export function ExploreWorld({
       pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     }
 
-    // Two-finger mobile pinch zoom anchored to midpoint between fingers
     if (pointersRef.current.size === 2 && pinchStartRef.current) {
-      const vp = viewportRef.current;
-      const rect = vp?.getBoundingClientRect();
+      const rect = viewportRef.current?.getBoundingClientRect();
       const pts = Array.from(pointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       const midX = (pts[0].x + pts[1].x) / 2 - (rect?.left ?? 0);
       const midY = (pts[0].y + pts[1].y) / 2 - (rect?.top ?? 0);
-      const factor = dist / pinchStartRef.current.dist;
-      const nextRaw = pinchStartRef.current.scale * factor;
-      const ratio = nextRaw / scale;
-      const clamped = clampCamera(
-        midX - (midX - pos.x) * ratio,
-        midY - (midY - pos.y) * ratio,
-        nextRaw
-      );
-      setScale(clamped.scale);
-      setPos({ x: clamped.x, y: clamped.y });
+      zoomAt(midX, midY, pinchStartRef.current.scale * (dist / pinchStartRef.current.dist));
       return;
     }
 
@@ -197,7 +198,7 @@ export function ExploreWorld({
     const clamped = clampCamera(
       dragStartRef.current.px + dx,
       dragStartRef.current.py + dy,
-      scale
+      scaleRef.current
     );
     setPos({ x: clamped.x, y: clamped.y });
   };
@@ -217,35 +218,15 @@ export function ExploreWorld({
     const vp = viewportRef.current;
     if (!vp) return;
     const rect = vp.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    const nextRaw = scale * factor;
-    const ratio = nextRaw / scale;
-    const clamped = clampCamera(
-      mx - (mx - pos.x) * ratio,
-      my - (my - pos.y) * ratio,
-      nextRaw
-    );
-    setScale(clamped.scale);
-    setPos({ x: clamped.x, y: clamped.y });
+    zoomAt(e.clientX - rect.left, e.clientY - rect.top, scaleRef.current * factor);
   };
 
   const adjustZoom = (factor: number) => {
     const vp = viewportRef.current;
     const vw = vp?.clientWidth ?? window.innerWidth;
     const vh = vp?.clientHeight ?? window.innerHeight;
-    const cx = vw / 2;
-    const cy = vh / 2;
-    const nextRaw = scale * factor;
-    const ratio = nextRaw / scale;
-    const clamped = clampCamera(
-      cx - (cx - pos.x) * ratio,
-      cy - (cy - pos.y) * ratio,
-      nextRaw
-    );
-    setScale(clamped.scale);
-    setPos({ x: clamped.x, y: clamped.y });
+    zoomAt(vw / 2, vh / 2, scaleRef.current * factor);
   };
 
   const enterBuilding = (spot: StreetHotspot) => {
@@ -266,7 +247,6 @@ export function ExploreWorld({
     });
   };
 
-  // If the visitor entered a building, show its interactive interior scene instead of a menu
   if (insideBuilding) {
     return (
       <BuildingInterior
@@ -279,7 +259,6 @@ export function ExploreWorld({
     );
   }
 
-  // Cruising car position along Main Street (in 2.5D mode)
   const carCycle = (animTime * 0.09) % 2;
   const carT = carCycle < 1 ? carCycle : 2 - carCycle;
   const carX = 480 + carT * 1020;
@@ -287,7 +266,6 @@ export function ExploreWorld({
 
   return (
     <div className="world-shell">
-      {/* Persistent Reactive Glass HUD */}
       <header className="world-hud-top">
         <div className="world-hud-group">
           <button
@@ -340,17 +318,14 @@ export function ExploreWorld({
               draggable={false}
             />
 
-            {/* Bounded Terracotta Brick Perimeter Walls (zero blank space) */}
             <div className="world-wall world-wall-top" aria-hidden="true" />
             <div className="world-wall world-wall-bottom" aria-hidden="true" />
             <div className="world-wall world-wall-left" aria-hidden="true" />
             <div className="world-wall world-wall-right" aria-hidden="true" />
 
-            {/* Subtle drifting sunlit dust motes + lamps, festoon lights, birds & petals */}
             <div className="world-dust" aria-hidden="true" />
             <StreetAtmosphere />
 
-            {/* All 7 Transparent 2.5D Landmark Cutout Buildings */}
             {allCityLandmarks.map((spot) => {
               const isFocused = hoveredId === spot.id;
               return (
@@ -364,7 +339,6 @@ export function ExploreWorld({
                     zIndex: spot.worldZ,
                   }}
                 >
-                  {/* Warm Dusk/Night lantern glow halo */}
                   {(spot.districtId === 'adda' ||
                     spot.districtId === 'bazaar' ||
                     spot.districtId === 'bhagalpur-para' ||
@@ -376,7 +350,6 @@ export function ExploreWorld({
                     />
                   )}
 
-                  {/* Rising tea-kettle steam wisps above Cha Adda */}
                   {spot.districtId === 'adda' && (
                     <>
                       <span className="steam-plume" aria-hidden="true" />
@@ -422,7 +395,6 @@ export function ExploreWorld({
               );
             })}
 
-            {/* Moving Illustrated Vintage Kolkata Yellow Taxi (clickable!) */}
             <button
               type="button"
               className="street-car"
@@ -436,7 +408,6 @@ export function ExploreWorld({
               <TaxiSprite flipped={carCycle >= 1} />
             </button>
 
-            {/* Walking NPC Citizens (clickable!) */}
             {worldNpcs.map((npc) => {
               const u = (animTime / npc.speedSec) % 2;
               const p = u < 1 ? u : 2 - u;
@@ -466,7 +437,6 @@ export function ExploreWorld({
           </div>
         </div>
 
-      {/* Dialogue Bubble Toast for NPCs & Vehicles */}
       {dialogue && (
         <div className="world-dialogue-toast" role="status" aria-live="polite">
           <div>
@@ -484,7 +454,6 @@ export function ExploreWorld({
         </div>
       )}
 
-      {/* Bottom District Quick-Jump Bar & Zoom Controls */}
       <footer className="world-hud-bottom">
           <div className="glass-pill district-strip" role="navigation" aria-label="Jump to district">
             <button

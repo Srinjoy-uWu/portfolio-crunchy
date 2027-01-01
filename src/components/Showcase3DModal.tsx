@@ -36,21 +36,51 @@ function makeGouacheSurfaceTexture(baseHex: string, grainAlpha = 0.08): THREE.Ca
   return tex;
 }
 
+function drawWrappedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  startY: number,
+  maxWidth: number,
+  lineHeight: number,
+  maxLines = 4
+) {
+  const words = text.split(' ');
+  let line = '';
+  let y = startY;
+  let count = 0;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, y);
+      count++;
+      if (count >= maxLines - 1) {
+        const rest = words.slice(i).join(' ');
+        ctx.fillText(rest.length > 34 ? `${rest.slice(0, 34)}…` : rest, x, y + lineHeight);
+        return;
+      }
+      line = w;
+      y += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+  if (line) ctx.fillText(line, x, y);
+}
+
 function makeTabletScreenTexture(project: ProjectRecord): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 960;
   canvas.height = 600;
   const ctx = canvas.getContext('2d')!;
 
-  // Warm paper browser frame
   ctx.fillStyle = '#F6F1E7';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Top browser chrome bar
   ctx.fillStyle = '#172B28';
   ctx.fillRect(0, 0, canvas.width, 52);
 
-  // Traffic dots in terracotta/gold/sage
   const dots = ['#B65C3D', '#D5B778', '#798B62'];
   dots.forEach((col, i) => {
     ctx.fillStyle = col;
@@ -59,21 +89,18 @@ function makeTabletScreenTexture(project: ProjectRecord): THREE.CanvasTexture {
     ctx.fill();
   });
 
-  // Address pill
   ctx.fillStyle = 'rgba(246, 241, 231, 0.14)';
   ctx.fillRect(140, 13, 620, 26);
   ctx.fillStyle = '#EAD9BC';
   ctx.font = '500 15px "JetBrains Mono", monospace';
-  ctx.fillText(`portfolio.local/projects/${project.id}`, 160, 31);
+  ctx.fillText(`github.com/Srinjoy-uWu/${project.id}`, 160, 31);
 
-  // Left hero pane inside the 2.5D window
   ctx.fillStyle = project.boxColor;
   ctx.fillRect(42, 86, 470, 470);
   ctx.strokeStyle = project.accentColor;
   ctx.lineWidth = 3;
   ctx.strokeRect(58, 102, 438, 438);
 
-  // Subtle architectural motif inside preview
   ctx.strokeStyle = project.accentColor;
   ctx.globalAlpha = 0.25;
   ctx.beginPath();
@@ -84,54 +111,33 @@ function makeTabletScreenTexture(project: ProjectRecord): THREE.CanvasTexture {
   ctx.stroke();
   ctx.globalAlpha = 1;
 
-  // Category tag
   ctx.fillStyle = project.accentColor;
   ctx.font = '600 18px "JetBrains Mono", monospace';
   ctx.fillText(project.category.toUpperCase(), 80, 152);
 
-  // Project name
   ctx.fillStyle = project.labelInk;
   ctx.font = '700 48px "Fraunces", Georgia, serif';
-  const words = project.name.split(' ');
-  let line = '';
-  let y = 232;
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (ctx.measureText(test).width > 390) {
-      ctx.fillText(line, 80, y);
-      line = w;
-      y += 54;
-    } else {
-      line = test;
-    }
-  }
-  if (line) ctx.fillText(line, 80, y);
+  drawWrappedText(ctx, project.name, 80, 232, 390, 54, 4);
 
-  // Status Stamp
   ctx.fillStyle = project.accentColor;
   ctx.fillRect(80, 472, 180, 40);
   ctx.fillStyle = '#172B28';
   ctx.font = '700 18px "JetBrains Mono", monospace';
   ctx.fillText(project.status.toUpperCase(), 102, 498);
 
-  // Right preview detail column
   ctx.fillStyle = '#1C1B18';
   ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('Project Preview', 548, 128);
+  ctx.fillText('Project Overview', 548, 128);
 
   ctx.fillStyle = '#5E5B52';
   ctx.font = '400 18px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('Interactive 2.5D window inside', 548, 168);
-  ctx.fillText('the 3D archival laptop.', 548, 196);
-  ctx.fillText('Add a real screenshot URL in', 548, 240);
-  ctx.fillText('src/content/projects.ts to swap', 548, 268);
-  ctx.fillText('this cover automatically.', 548, 296);
+  drawWrappedText(ctx, project.summary, 548, 168, 360, 28, 4);
 
-  // Tech chips
   ctx.font = '500 15px "JetBrains Mono", monospace';
   let tx = 548;
   project.technologies.forEach((tech) => {
     const tw = ctx.measureText(tech).width + 24;
+    if (tx + tw > 920) return;
     ctx.fillStyle = '#EAE5DA';
     ctx.fillRect(tx, 344, tw, 34);
     ctx.fillStyle = '#3A3832';
@@ -139,12 +145,11 @@ function makeTabletScreenTexture(project: ProjectRecord): THREE.CanvasTexture {
     tx += tw + 10;
   });
 
-  // Footer action indicator
   ctx.fillStyle = '#B65C3D';
-  ctx.fillRect(548, 466, 220, 46);
+  ctx.fillRect(548, 466, 236, 46);
   ctx.fillStyle = '#F6F1E7';
   ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('Inspect & Details →', 576, 495);
+  ctx.fillText(project.demo || project.github ? 'Open Project →' : 'View Details →', 576, 495);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -224,7 +229,6 @@ export default function Showcase3DModal({
     let screenMesh: THREE.Mesh | null = null;
 
     if (isBazaar) {
-      // Sleek Gouache-Textured 3D Archival Tablet with Clickable Project Screen
       const chassisTex = makeGouacheSurfaceTexture('#172B28', 0.12);
       const chassisMat = new THREE.MeshStandardMaterial({
         map: chassisTex,
@@ -242,26 +246,22 @@ export default function Showcase3DModal({
         metalness: 0.2,
       });
 
-      // Slim sculpted tablet body
       const bodyGeo = new THREE.BoxGeometry(4.45, 2.95, 0.14);
       const body = new THREE.Mesh(bodyGeo, chassisMat);
       body.position.set(0, 0.18, 0);
       group.add(body);
 
-      // Crisp brass outer rim bevel
       const rimGeo = new THREE.BoxGeometry(4.53, 3.03, 0.09);
       const rim = new THREE.Mesh(rimGeo, brassMat);
       rim.position.set(0, 0.18, -0.01);
       group.add(rim);
 
-      // Tiny top camera lens dot
       const camGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.04, 16);
       const cam = new THREE.Mesh(camGeo, brassMat);
       cam.rotation.x = Math.PI / 2;
       cam.position.set(0, 1.54, 0.07);
       group.add(cam);
 
-      // Clickable 2.5D Project Preview Screen
       const screenTex = makeTabletScreenTexture(activeProject);
       const screenGeo = new THREE.PlaneGeometry(4.12, 2.58);
       const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
@@ -270,7 +270,6 @@ export default function Showcase3DModal({
       group.add(screen);
       screenMesh = screen;
 
-      // Subtle minimal back kickstand bar resting below tablet
       const standGeo = new THREE.BoxGeometry(1.75, 0.1, 0.55);
       const stand = new THREE.Mesh(standGeo, terracottaMat);
       stand.position.set(0, -1.36, -0.18);
@@ -290,7 +289,6 @@ export default function Showcase3DModal({
         standGeo
       );
     } else {
-      // 3D Archival Plinth for non-Bazaar landmarks
       const plinthGeo = new THREE.CylinderGeometry(1.9, 2.05, 0.22, 48);
       const plinthMat = new THREE.MeshStandardMaterial({
         color: '#D7CBB6',
@@ -369,7 +367,6 @@ export default function Showcase3DModal({
     };
     const onUp = (e: PointerEvent) => {
       dragging = false;
-      // Clicking directly on the 3D laptop screen opens the project link!
       if (movedDist < 7 && screenMesh) {
         const rect = renderer.domElement.getBoundingClientRect();
         pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -380,9 +377,7 @@ export default function Showcase3DModal({
           if (url) {
             window.open(url, '_blank', 'noopener,noreferrer');
           } else {
-            setScreenNotice(
-              `Add a verified demo or GitHub URL for ${activeProject.name} in src/content/projects.ts to launch it directly from this screen.`
-            );
+            setScreenNotice(`No live link is configured for ${activeProject.name} yet.`);
           }
         }
       }
