@@ -453,8 +453,40 @@ export function EntryPostcard({
                 alt="Hand-crafted 2.5D sunlit brick street intersection with diagonal tram tracks."
                 width="1408"
                 height="768"
-                decoding="async"
+                fetchPriority="high"
               />
+
+              <div className="sunbeam-wash" aria-hidden="true" />
+
+              <div
+                className="sprite-entity is-toned-building"
+                style={{ left: '37%', bottom: '68%', width: '16%', zIndex: 1, pointerEvents: 'none', opacity: 0.94 }}
+                aria-hidden="true"
+              >
+                <img
+                  className="sprite-entity-img"
+                  src="/assets/worlds/library.png"
+                  alt=""
+                  width={860}
+                  height={844}
+                  draggable={false}
+                />
+              </div>
+
+              <div
+                className="sprite-entity is-toned-building"
+                style={{ left: '53%', bottom: '69%', width: '17%', zIndex: 1, pointerEvents: 'none', opacity: 0.9 }}
+                aria-hidden="true"
+              >
+                <img
+                  className="sprite-entity-img"
+                  src="/assets/worlds/academic.png"
+                  alt=""
+                  width={860}
+                  height={670}
+                  draggable={false}
+                />
+              </div>
 
               {mainStreetHotspots.map((spot) => {
                 const isActive = activeHotspot?.id === spot.id;
@@ -469,6 +501,24 @@ export function EntryPostcard({
                       zIndex: spot.zIndex,
                     }}
                   >
+                    {spot.districtId === 'career' && (
+                      <span className="tram-headlight-cone" aria-hidden="true" />
+                    )}
+                    {spot.districtId === 'contact' && (
+                      <>
+                        <span className="steam-plume" aria-hidden="true" />
+                        <span className="steam-plume steam-plume-2" aria-hidden="true" />
+                      </>
+                    )}
+                    {(spot.districtId === 'projects' ||
+                      spot.districtId === 'creative' ||
+                      spot.districtId === 'contact') && (
+                      <span
+                        className="window-glow-pool"
+                        style={{ left: '50%', top: '56%' }}
+                        aria-hidden="true"
+                      />
+                    )}
                     <img
                       className="sprite-entity-img"
                       src={spot.spriteSrc}
