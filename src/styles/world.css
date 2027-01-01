@@ -2160,3 +2160,100 @@ html[data-time='night'] .ambient-vignette {
     animation: none !important;
   }
 }
+
+.is-toned-building .world-filler-img,
+.is-toned-building .world-entity-img {
+  filter:
+    brightness(0.86)
+    contrast(1.03)
+    saturate(0.88)
+    sepia(0.16)
+    drop-shadow(0 16px 18px rgba(23, 43, 40, 0.24));
+}
+
+html[data-time='dusk'] .is-toned-building .world-filler-img,
+html[data-time='dusk'] .is-toned-building .world-entity-img {
+  filter:
+    brightness(0.76)
+    contrast(1.05)
+    saturate(0.84)
+    sepia(0.24)
+    drop-shadow(0 16px 20px rgba(34, 24, 20, 0.34));
+}
+
+html[data-time='night'] .is-toned-building .world-filler-img,
+html[data-time='night'] .is-toned-building .world-entity-img {
+  filter:
+    brightness(0.56)
+    contrast(1.08)
+    saturate(0.78)
+    sepia(0.22)
+    hue-rotate(-8deg)
+    drop-shadow(0 16px 22px rgba(8, 14, 18, 0.5));
+}
+
+html[data-time='night'] .world-entity:not(.is-toned-building) .world-entity-img {
+  filter:
+    brightness(0.72)
+    contrast(1.06)
+    saturate(0.88)
+    sepia(0.14)
+    drop-shadow(0 16px 22px rgba(8, 14, 18, 0.45));
+}
+
+.window-glow-pool {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 132, 0.65) 0%, rgba(232, 162, 68, 0.24) 48%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.14;
+  transition: opacity 420ms var(--ease-enter);
+}
+
+.window-glow-pool-2 {
+  width: 48px;
+  height: 48px;
+}
+
+html[data-time='dusk'] .window-glow-pool {
+  opacity: 0.62;
+}
+
+html[data-time='night'] .window-glow-pool {
+  opacity: 0.92;
+}
+
+.tram-headlight-cone {
+  position: absolute;
+  left: 62%;
+  top: 66%;
+  width: 240px;
+  height: 110px;
+  transform-origin: left center;
+  transform: rotate(24deg);
+  background: linear-gradient(
+    to right,
+    rgba(255, 238, 168, 0.72) 0%,
+    rgba(246, 200, 108, 0.32) 45%,
+    transparent 100%
+  );
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.18;
+  transition: opacity 420ms var(--ease-enter);
+}
+
+html[data-time='dusk'] .tram-headlight-cone {
+  opacity: 0.64;
+}
+
+html[data-time='night'] .tram-headlight-cone {
+  opacity: 0.9;
+}

@@ -397,10 +397,14 @@ export function ExploreWorld({
 
           {streetFillers.map((filler) => {
             const isHovered = hoveredId === filler.id;
+            const isBrightSprite =
+              filler.id.startsWith('campus-') ||
+              filler.id === 'heritage-station' ||
+              filler.id.startsWith('row-house-');
             return (
               <div
                 key={filler.id}
-                className={`world-filler world-filler-${filler.kind} ${isHovered ? 'is-hovered' : ''}`}
+                className={`world-filler world-filler-${filler.kind} ${isBrightSprite ? 'is-toned-building' : ''} ${isHovered ? 'is-hovered' : ''}`}
                 style={{
                   left: filler.worldX,
                   top: filler.worldY,
@@ -418,11 +422,23 @@ export function ExploreWorld({
                 }}
               >
                 {filler.lantern && (
-                  <span
-                    className="lantern-glow"
-                    style={{ left: '50%', top: '60%' }}
-                    aria-hidden="true"
-                  />
+                  <>
+                    <span
+                      className="lantern-glow"
+                      style={{ left: '50%', top: '60%' }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="window-glow-pool"
+                      style={{ left: '34%', top: '46%' }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="window-glow-pool window-glow-pool-2"
+                      style={{ left: '66%', top: '52%' }}
+                      aria-hidden="true"
+                    />
+                  </>
                 )}
                 {filler.id.startsWith('chai-tapri') && (
                   <>
@@ -457,10 +473,11 @@ export function ExploreWorld({
 
           {allCityLandmarks.map((spot) => {
             const isFocused = hoveredId === spot.id;
+            const isBrightLandmark = spot.districtId === 'campus';
             return (
               <div
                 key={spot.id}
-                className={`world-entity ${isFocused ? 'is-focused' : ''}`}
+                className={`world-entity ${isBrightLandmark ? 'is-toned-building' : ''} ${isFocused ? 'is-focused' : ''}`}
                 style={{
                   left: spot.worldX,
                   top: spot.worldY,
@@ -468,15 +485,33 @@ export function ExploreWorld({
                   zIndex: spot.worldZ,
                 }}
               >
+                {spot.districtId === 'career' && (
+                  <span className="tram-headlight-cone" aria-hidden="true" />
+                )}
+
                 {(spot.districtId === 'contact' ||
                   spot.districtId === 'projects' ||
                   spot.districtId === 'campus' ||
+                  spot.districtId === 'life' ||
+                  spot.districtId === 'creative' ||
                   spot.districtId === 'aspirations') && (
-                  <span
-                    className="lantern-glow"
-                    style={{ left: '52%', top: '58%' }}
-                    aria-hidden="true"
-                  />
+                  <>
+                    <span
+                      className="lantern-glow"
+                      style={{ left: '52%', top: '58%' }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="window-glow-pool"
+                      style={{ left: '38%', top: '52%' }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="window-glow-pool window-glow-pool-2"
+                      style={{ left: '64%', top: '56%' }}
+                      aria-hidden="true"
+                    />
+                  </>
                 )}
 
                 {spot.districtId === 'contact' && (
