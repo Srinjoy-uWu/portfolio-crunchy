@@ -312,12 +312,6 @@ export function ExploreWorld({
     setPromptBuilding(spot);
   };
 
-  const enterBuilding = (spot: StreetHotspot) => {
-    setPromptBuilding(null);
-    setDialogue(null);
-    setInsideBuilding(spot);
-  };
-
   if (insideBuilding) {
     return (
       <BuildingInterior
@@ -620,19 +614,28 @@ export function ExploreWorld({
             </div>
 
             <div className="building-prompt-body">
-              <span className="building-prompt-tag">{promptBuilding.tag}</span>
+              <div className="building-prompt-meta-row">
+                <span className="building-prompt-tag">{promptBuilding.tag}</span>
+                <span className="building-coming-soon-pill">Coming Soon</span>
+              </div>
               <h3 id="building-prompt-title" className="building-prompt-title">
                 {promptBuilding.label}
               </h3>
               <p className="building-prompt-sub">{promptBuilding.subtitle}</p>
-              <p className="building-prompt-desc">{promptBuilding.detail}</p>
+              <p className="building-prompt-desc">
+                The interactive interior for {promptBuilding.label} is currently being illustrated.
+                Meanwhile, explore this section in the full Portfolio.
+              </p>
               <div className="building-prompt-actions">
                 <button
                   type="button"
                   className="btn btn-primary building-prompt-enter"
-                  onClick={() => enterBuilding(promptBuilding)}
+                  onClick={() => {
+                    setPromptBuilding(null);
+                    onNavigate('portfolio');
+                  }}
                 >
-                  <span>Go Inside</span>
+                  <span>View in Portfolio</span>
                 </button>
                 <button
                   type="button"

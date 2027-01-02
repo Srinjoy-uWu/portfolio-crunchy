@@ -2257,3 +2257,36 @@ html[data-time='dusk'] .tram-headlight-cone {
 html[data-time='night'] .tram-headlight-cone {
   opacity: 0.9;
 }
+
+.building-prompt-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.building-prompt-meta-row .building-prompt-tag {
+  margin-bottom: 0;
+}
+
+.building-coming-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #172B28;
+  background: rgba(214, 163, 76, 0.28);
+  border: 1px solid rgba(164, 78, 54, 0.35);
+}
+
+@media (max-width: 560px) {
+  .building-prompt-meta-row {
+    justify-content: center;
+  }
+}
